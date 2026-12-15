@@ -56,3 +56,9 @@ sh paper/build.sh
 ```
 
 The build writes [paper/steiner-ratio-en.pdf](paper/steiner-ratio-en.pdf). The paper and the Lean project can be built separately.
+
+## License
+
+Copyright 2026 Yisi Ke
+
+The Lean formalization and supporting scripts in [`lean/`](lean/) are licensed under the [Apache License, Version 2.0](LICENSE). The manuscript, LaTeX sources and figures in [`paper/`](paper/) are outside the scope of this software license.
