@@ -1,0 +1,159 @@
+\begingroup
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\section{Barycentric coordinates and the sharp bound}\label{sec:height}
+
+Write \(d\) for the common length in Theorem~\ref{thm:rigid}.
+Every triangle has altitude \(hd\), where \(h=\sqrt3/2\). We first
+bound the total increase of barycentric coordinates along one path and
+then sum over the leaves. Throughout, \(a_+=\max\{a,0\}\).
+
+\begin{lemma}[Positive coordinate increments]\label{lem:charge}
+In an equilateral triangulation of side \(d\), for any \(x,y\in X\),
+\begin{equation}\label{eq:charge}
+        hd\sum_{i\in I}\bigl(\beta_i(y)-\beta_i(x)\bigr)_+
+          \le \rho(x,y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First take \(x,y\) in a common closed triangle. Each nonzero coordinate
+is the distance to the line of the opposite side divided by \(hd\).
+Consequently
+\[
+  hd\,|\beta_i(y)-\beta_i(x)|\le \norm{p(y)-p(x)} .
+\]
+At most three coordinates change, and their changes sum to zero.
+With one positive change its value is the whole positive sum. With
+two positive changes their sum is the absolute value of the only
+negative change. Thus a single application of this estimate bounds
+the positive sum in either case. A coordinate constant on the whole
+triangle contributes zero.
+
+For arbitrary \(x,y\), choose a shortest path and apply the triangle
+estimate to its successive pieces. Sum using
+\((a+b)_+\le a_++b_+\) for each coordinate.
+\end{proof}
+
+\fig[.72]{charge}{The level lines of one barycentric coordinate are
+parallel. Its increase from \(1/4\) to \(3/4\) requires a displacement
+of at least \(hd/2\). On the right, only the coordinate of leaf \(i\)
+is counted along the highlighted root path.}
+
+\begin{theorem}[Colored disk inequality]\label{thm:disk}
+For a marked flat polygonal disk, any coloring \(c\), and every covering
+set \(K\subseteq V\),
+\[
+                   \frac{\sqrt3}{2}M_c\le S_c\le S(K).
+\]
+\end{theorem}
+\begin{proof}
+Return to the proposed positive extremum for \(V=I\). Orient the tree
+\(T\) from \(r=k(o)\). For each leaf \(i\ne r\), let \(P_i\) be its
+path from \(r\). Along \(P_i\) the coordinate \(\beta_i\) starts at
+zero and ends at one. Hence
+\[
+  1\le\sum_{vw\in P_i}(\beta_i(w)-\beta_i(v))_+ .
+\]
+A shared edge of two root paths is counted with a different coordinate
+on each path. Summing and applying Lemma~\ref{lem:charge} once per
+tree edge gives
+\begin{equation}\label{eq:height}
+ hd(q-1)
+ \le hd\sum_{vw\in E(T)}\sum_{i\in I}(\beta_i(w)-\beta_i(v))_+
+ \le\sum_{vw\in E(T)}\rho(v,w)=|T| .
+\end{equation}
+Every color minimum spanning tree has \(q-1\) edges of length \(d\).
+It follows that \(F_c=h(q-1)d\le |T|=S(K)\), contradicting
+\(\Delta>0\).
+
+This rules out a counterexample with \(e=0\), including a weak
+development by Lemma~\ref{lem:regular}. The reduction for \(e>0\)
+in~\eqref{eq:copy} completes the lexicographic induction of
+\sect{sec:induction}. We have proved \BBB\ for every coloring.
+Corollary~\ref{cor:eq} gives \AAA, and \(S_c\le S(K)\) follows by
+using a tree on \(K\).
+\end{proof}
+
+\subsection{Passage to the plane}\label{sec:hull}
+
+The disk theorem applies to an arbitrary nonempty finite colored set
+\(V\subset\R^2\). If \(V\) is noncollinear, triangulate its convex
+hull using only the extreme vertices. All other regular points are
+extra marks. Intrinsic distances in the hull are Euclidean, so \(M_c\)
+is unchanged.
+
+\fig[.80]{hull-projection}{The green points include both interior marks
+and marks in open hull edges. Nearest-point projection sends \(x,y\) to
+\(u,v\) in the hull and fixes all regular points.}
+
+Nearest-point projection onto a closed convex set is \(1\)-Lipschitz.
+Projecting a planar network onto the hull therefore fixes every mark
+and cannot increase its length. Conversely, every network in the hull
+is a planar network. Thus \(S_c\) is unchanged as well.
+
+If all regular points are collinear, replace each paid
+component by the path through its marks in linear order. The length
+of the path is the distance between the extreme marks of that component,
+at most the original component length. Thus \(M_c=S_c\) in this case.
+
+\begin{proof}[Proof of Theorem~\ref{main:gp}]
+Give the points of \(P\) distinct colors. Then \(M_c=M(P)\).
+In a network connecting these colors, discard components disjoint
+from \(P\), identify coincident vertices, and take a spanning tree of
+the remaining graph. Its vertex set is a finite superset of \(P\)
+and its length cannot exceed the original cost.
+Conversely any spanning tree on such a superset connects the colors.
+Thus \(S_c=S(P)\). Theorem~\ref{thm:disk} and the passage to the plane
+give \(hM(P)\le S(P)\). The configuration in \figref{two} gives the
+opposite inequality for the infimum of the ratio.
+\end{proof}
+
+\subsection{The refinement and the equality cases}\label{sec:further}
+
+\keypar{The extra term in Theorem~\ref{main:refinement}}
+In \app{app:alternating} we repeat the induction with the cost
+\[
+                 F_*(L)=\tfrac12\sqrt{3M(L)^2+D(L)^2},
+\]
+where \(D(L)\) is the alternating sum of the lengths in nonincreasing
+order. The variation again gives an equilateral triangulation of side
+\(d\). A color minimum spanning tree has \(q-1\) edges of length \(d\).
+Their alternating sum vanishes for odd \(q\) and equals \(d\) for
+even \(q\).
+
+For even \(q\) the extra term comes from an integer constraint.
+The leaves lie on a triangular lattice, and the lattice identity
+of Lemma~\ref{lem:lattice} gives \((|T|/d)^2\in\Z\). Consequently
+\eqref{eq:height} gives
+\[
+ \frac{|T|^2}{d^2}\ \ge\
+ \left\lceil\frac{3(q-1)^2}{4}\right\rceil
+ =\frac{3(q-1)^2+1}{4}.
+\]
+The gain of \(1/4\) supplies exactly the required \(d^2\) in the
+lower bound for \(4|T|^2\).
+
+\keypar{Why equality requires another variation}
+The proof of Theorem~\ref{main:gp} allowed us to select a second
+maximum. To prove Theorem~\ref{main:equality} we must study a given
+equality case. After reduction to a full tree the ratio of cost to
+tree length is maximal, but the quadratic functional \(Q\) of
+\sect{sec:variation} need not be. \app{app:rigidity} shows that
+maximality of the ratio alone forces an equilateral subdisk containing
+all the leaves.
+
+\keypar{From the lattice to Theorem~\ref{main:equality}}
+In \app{app:equality} each junction of a full component determines
+a unit triangle in the normalized lattice. Whether a branch contains
+an odd or an even number of leaves determines how neighboring triangles
+meet. A full component with an odd number of leaves is a single tripod.
+For an even number of leaves the triangles form a row of rhombi.
+The construction of \sect{sec:sharp-rows} gives the exact ratio
+\[
+          \frac{S(Z_k)}{M(Z_k)}
+          =\frac12\sqrt{3+\frac{1}{(2k+1)^2}} .
+\]
+The ratio approaches \(\sqrt3/2\) from above as \(k\) increases,
+although no \(Z_k\) attains equality in Theorem~\ref{main:gp}.
+\endgroup

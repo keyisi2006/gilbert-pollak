@@ -1,0 +1,164 @@
+\FloatBarrier
+\section{Colored flat polygonal disks}\label{sec:disks}
+
+A cut can leave two boundary arcs with the same planar image. To distinguish
+the arcs we keep track of both the abstract triangulation and its development.
+The metric facts used below are proved in \app{app:metric}.
+
+\subsection{The disk and its development}
+
+\begin{definition}[Triangulation and abstract disk]\label{def:disk}
+A \emph{triangulation} \(\K\) is obtained by starting with an edge and
+attaching triangles one at a time, each along an exposed edge and with a
+new third vertex. The two incident triangles induce opposite orientations
+on their common edge. Equivalently, one may take the oriented simplicial
+complex of a triangulated convex polygon. Write \(I\) for the vertex set,
+\(E\) for the unoriented edge set, and \(m=|I|\). An edge in one triangle
+is a \emph{boundary edge}. An edge in two triangles is an \emph{interior edge}.
+
+The \emph{abstract disk} \(X=|\K|\) is the union of the closed simplices
+glued along their common faces. A point \(x\in X\) is a vector
+\((\beta_i(x))_{i\in I}\) of nonnegative barycentric coordinates summing
+to one, with support contained in a single simplex. We identify the
+vertex \(i\) with its coordinate vector. We allow a single edge as an
+initial case for induction.
+\end{definition}
+
+Every vertex lies on the boundary. The triangles form a tree under
+adjacency across interior edges. Each attachment adds one vertex and two
+edges, so there are \(m-2\) triangles and \(2m-3\) edges.
+
+\begin{definition}[Development and flat polygonal disk]\label{def:development}
+Assign a point \(p_i\in\R^2\) to every vertex and extend affinely on each
+simplex. The resulting \emph{development} is
+\[
+   p(x)=\sum_{i\in I}\beta_i(x)p_i .
+\]
+A \emph{flat polygonal disk} \(\Om=(\K,p)\) has at least one triangle
+and satisfies
+\(
+ [ijk]:=\det(p_j-p_i,p_k-p_i)>0
+\)
+on every positively oriented triangle \(ijk\).
+Different triangles may overlap in the developed plane.
+\end{definition}
+
+\fig[.78]{mesh}{The triangles \(abc\) and \(acd\) share \(ac\). Their
+two affine maps agree along that edge. In particular, both send its
+midpoint \(x\) to \((p_a+p_c)/2\).}
+
+\subsection{Intrinsic segments}
+
+A polygonal path in \(X\) is a sequence \(x_0,\ldots,x_s\) with each
+consecutive pair in a common closed simplex, joined there by a straight
+segment. Its length and the \emph{intrinsic distance} are
+\[
+   L_p(x_0,\ldots,x_s)=\sum_{\nu=1}^s\norm{p(x_\nu)-p(x_{\nu-1})},
+   \qquad
+   \rho_p(x,y)=\inf_{x_0=x,\,x_s=y} L_p(x_0,\ldots,x_s).
+\]
+We omit the subscript \(p\) when the development is fixed.
+
+\begin{prop}\label{prop:metric}
+The infimum is attained. The distance \(\rho\) is a metric on \(X\)
+and \(\rho(x,y)\ge\norm{p(x)-p(y)}\), with equality on each closed
+simplex. For fixed \(\K\), the distance is jointly continuous in \(p,x,y\),
+even when some triangles are allowed to have zero area.
+\end{prop}
+
+\fig[.79]{sheets}{Seven unit equilateral triangles around \(a\).
+The points \(v_0,v_6\) have the same image. Every path between them
+crosses \(av_3\), whose image is at least one unit from \(p(v_0)\).
+The path through \(a\) gives \(\rho(v_0,v_6)=2\).}
+
+\begin{definition}[Straight segment, chord and interior chord]\label{def:chord}
+For \(x\ne y\) put
+\[
+ \clseg{x}{y}=\{z:\rho(x,z)+\rho(z,y)=\rho(x,y)\},\qquad
+ \opseg{x}{y}=\clseg{x}{y}\setminus\{x,y\}.
+\]
+The interval is a \emph{straight segment} if
+\(\rho(x,y)=\norm{p(x)-p(y)}\). Its \emph{open segment} is
+\(\opseg{x}{y}\). The interval is \emph{vertex-free in its interior} if
+\(\opseg{x}{y}\cap I=\varnothing\).
+A \emph{chord} is a straight segment joining two vertices, with no vertex
+in its open segment. A chord is an \emph{interior chord} if its open
+segment lies in the interior of \(X\). Boundary edges are also chords.
+\end{definition}
+
+\begin{prop}\label{prop:straight}
+If a shortest path has no intermediate vertex, its interval is straight.
+On a straight segment there is exactly one point at each distance from its initial point
+between zero and the length of the segment. Every chord is either an
+interior chord or a boundary edge.
+\end{prop}
+
+\fig[.88]{chords}{The orange path is shortest in each disk. On the left
+\(ab\) is an interior chord crossing \(dv\). In the middle the straight
+segment passes through a vertex \(v\). On the right the path turns at \(v\).}
+
+\subsection{Regular points, colors and networks}
+
+\begin{definition}[Marks and colors]\label{def:marks}
+A \emph{marked disk} has a finite set \(V\) of distinct points of \(X\)
+with \(I\subseteq V\). These are the regular points of the disk, also
+called \emph{marks}. The \emph{extra marks} are the points of
+\(V\setminus I\), including points in open boundary edges.
+A \emph{coloring} is a surjection \(c:V\twoheadrightarrow C\) onto a
+finite set. We write \(q=|C|\).
+\end{definition}
+
+\begin{definition}[Connecting the colors]\label{def:network}
+A network \(N\) is a finite graph with the marks as specified vertices
+and with finitely many additional vertices placed in \(X\). Isolated marks
+are allowed. The length \(|N|\) is the sum of the intrinsic distances
+between the endpoints of its edges, counted with multiplicity. We call
+these the \emph{paid edges}. To test connectivity, identify all marks of
+each color. The network \emph{connects the colors} if the resulting graph
+has all color vertices in one component. A \emph{mark network} uses only
+vertices in \(V\).
+\end{definition}
+
+\fig[.79]{marks}{Dashed colored links are free. The two paid edges \(zd\)
+and \(wb\) connect all three colors, even though the paid graph has two
+nontrivial components. The gray dashed lines belong to the triangulation.}
+
+Define
+\begin{align*}
+ M_c&=\min\{|N|:N\text{ is a mark network connecting the colors}\},\\
+ S_c&=\min\{|N|:N\text{ is a network connecting the colors}\}.
+\end{align*}
+Existence for \(S_c\) follows from Lemma~\ref{lem:attain} below.
+A \emph{color minimum spanning tree} is a minimizing mark network whose
+edges form a tree after identification by color. The graph on colors may
+have several possible edges for a given pair of colors. We always record
+the actual endpoints in \(V\). Deleting cycles shows that a minimum can
+be attained with \(q-1\) edges.
+
+\subsection{The cost of a list of lengths}
+
+Put \(h=\sqrt3/2\). For a finite multiset \(L\) of nonnegative lengths let
+\[
+  M(L)=\sum_{\ell\in L}\ell,\qquad F(L)=hM(L),\qquad F_c=hM_c .
+\]
+Write \(F(N)\) for the cost of the list of paid edge lengths of \(N\).
+In particular \(F_c\) is the cost of any color minimum spanning tree.
+
+\begin{lemma}[Combining costs]\label{lem:cost}
+For multisets of lengths \(L_1,L_2\) and every mark network \(N\)
+connecting the colors,
+\[
+  F(L_1\sqcup L_2)\le F(L_1)+F(L_2),\qquad F_c\le F(N).
+\]
+Shortening entries cannot increase \(F\), and appending zeros leaves it
+unchanged.
+\end{lemma}
+\begin{proof}
+All four claims follow from additivity of length and minimality of \(M_c\).
+\end{proof}
+
+The use of \(F\) separates the cost calculation from the geometry.
+The induction uses the preceding rules, together with
+\(F(\{\ell\})\le\ell\). The variation and the final equilateral estimate
+will use the formula for \(F\). In \app{app:alternating} we change the
+cost and supply the corresponding arguments for those two steps.

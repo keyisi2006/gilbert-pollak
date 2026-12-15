@@ -1,0 +1,164 @@
+\FloatBarrier
+\Needspace{.40\textheight}
+\section*{Formalization}
+\markboth{Formalization and references}{}
+\phantomsection\addcontentsline{toc}{section}{Formalization}
+Theorems~\ref{main:gp}, \ref{main:refinement} and~\ref{main:equality}
+have been formalized in Lean~4.36.0 with \mbox{Mathlib}.
+The paper and the Lean sources share a repository at
+\begin{center}
+\url{https://github.com/keyisi2006/gilbert-pollak}
+\end{center}
+In the \texttt{lean/} directory, \texttt{Problem.lean} states the three results
+independently of the proofs. The corresponding declarations in \texttt{GP.lean} are
+\texttt{Check.theoremA}, \texttt{Check.theoremB} and
+\texttt{Check.theoremC}. The complete proof is also available as
+\texttt{Standalone.lean}. The Lean project's README links the paper to the
+source files and explains how to check the proofs.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+
+\setlength{\itemsep}{7pt}
+\interlinepenalty=10000
+\bibitem{Bardamov}
+I.~Bardamov,
+\href{https://arxiv.org/abs/2612.20640v1}{The Steiner ratio of the
+Euclidean plane}, arXiv:2612.20640v1 (2026).
+
+\bibitem{CG}
+F.~R.~K. Chung and R.~L. Graham,
+\href{https://doi.org/10.1111/j.1749-6632.1985.tb14564.x}{A new bound
+for Euclidean Steiner minimal trees},
+\emph{Ann. New York Acad. Sci.} \textbf{440} (1985), 328--346.
+
+\bibitem{CH}
+F.~R.~K. Chung and F.~K. Hwang,
+\href{https://doi.org/10.1137/0134003}{A lower bound for the Steiner
+tree problem}, \emph{SIAM J. Appl. Math.} \textbf{34} (1978), 27--36.
+
+\bibitem{WetThesis}
+P.~O. de Wet,
+\href{https://hdl.handle.net/10500/1981}{\emph{Geometric Steiner minimal trees}},
+Ph.D. thesis, University of South Africa, Pretoria, 2008.
+
+\bibitem{WetLattice}
+P.~O. de Wet,
+\href{https://doi.org/10.5784/24-2-66}{The Steiner ratio for points on
+a triangular lattice}, \emph{ORiON} \textbf{24} (2008), 185--193.
+
+\bibitem{DHbound}
+D.-Z. Du and F.~K. Hwang,
+\href{https://doi.org/10.1090/S0002-9947-1983-0697065-3}{A new bound
+for the Steiner ratio},
+\emph{Trans. Amer. Math. Soc.} \textbf{278} (1983), 137--148.
+
+\bibitem{DH}
+D.-Z. Du and F.~K. Hwang,
+\href{https://doi.org/10.1007/BF01758755}{A proof of the Gilbert--Pollak
+conjecture on the Steiner ratio},
+\emph{Algorithmica} \textbf{7} (1992), 121--135.
+
+\bibitem{DHY}
+D.-Z. Du, F.~K. Hwang and E.~Y. Yao,
+\href{https://doi.org/10.1016/0097-3165(85)90073-1}{The Steiner ratio
+conjecture is true for five points},
+\emph{J. Combin. Theory Ser. A} \textbf{38} (1985), 230--240.
+
+\bibitem{GP}
+E.~N. Gilbert and H.~O. Pollak,
+\href{https://doi.org/10.1137/0116001}{Steiner minimal trees},
+\emph{SIAM J. Appl. Math.} \textbf{16} (1968), 1--29.
+
+\bibitem{Project}
+Gilbert--Pollak formal proof project,
+\href{https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/tree/8f3a60e1f8593230953048a79756d80ef225b814}{Gilbert--Pollak
+inequality --- Lean proof and verification tools}, version 1.0.0 (2026),
+revision \texttt{8f3a60e1f859}. Accompanying manuscript
+\href{https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/blob/8f3a60e1f8593230953048a79756d80ef225b814/paper/manuscript.pdf}{\emph{The
+Gilbert--Pollak inequality: A proof and formal verification}}.
+
+\bibitem{Even}
+Gilbert--Pollak formal proof project,
+\href{https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/tree/7ef59bc2d01786295a6350f5c19c9527fe115df4}{The
+Gilbert--Pollak inequality for even terminal sets --- Lean proof and
+verification tools}, version 2.0.0 (2026), revision \texttt{7ef59bc2d017}.
+\href{https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/blob/7ef59bc2d01786295a6350f5c19c9527fe115df4/paper/even/GP-199.pdf}{Chinese manuscript},
+revision 4.1, and
+\href{https://github.com/cxd000369-a11y/gilbert-pollak-formal-proof/blob/7ef59bc2d01786295a6350f5c19c9527fe115df4/docs/even/statement.md}{English
+statement of the results}.
+
+\bibitem{He}
+J.~He,
+\href{https://github.com/jeffreyhe2048/gilbert-pollak-conjecture/releases/tag/v1-2026-12-13}{An
+ultrametric approach to the Gilbert--Pollak conjecture},
+preprint, version~1 (2026).
+
+\bibitem{IKMS}
+N.~Innami, B.~H. Kim, Y.~Mashiko and K.~Shiohama,
+\href{https://doi.org/10.1007/s00453-008-9254-3}{The Steiner ratio
+conjecture of Gilbert--Pollak may still be open},
+\emph{Algorithmica} \textbf{57} (2010), 869--872.
+
+\bibitem{ITpoly}
+A.~O. Ivanov and A.~A. Tuzhilin,
+\href{https://doi.org/10.1070/IM2008v072n01ABEH002392}{Immersed polygons
+and their diagonal triangulations},
+\emph{Izv. Math.} \textbf{72} (2008), 63--90.
+
+\bibitem{ITmaxwell}
+A.~O. Ivanov and A.~A. Tuzhilin,
+\href{https://arxiv.org/abs/1101.2117}{The length of a minimal tree with
+a given topology: Generalization of Maxwell formula},
+arXiv:1101.2117 (2011).
+
+\bibitem{ITgap}
+A.~O. Ivanov and A.~A. Tuzhilin,
+\href{https://doi.org/10.1007/s00453-011-9508-3}{The Steiner ratio
+Gilbert--Pollak conjecture is still open. Clarification statement},
+\emph{Algorithmica} \textbf{62} (2012), 630--632.
+
+\bibitem{IT}
+A.~O. Ivanov and A.~A. Tuzhilin,
+\href{https://arxiv.org/abs/1402.6079}{Du--Hwang characteristic area:
+Catch-22}, arXiv:1402.6079 (2014).
+
+\bibitem{Ke}
+Y.~Ke, T.~Huang, Y.~Shu, D.~He, J.~Gai and L.~Wang,
+\href{https://proceedings.mlr.press/v306/ke26a.html}{Towards solving the
+Gilbert--Pollak conjecture via large language models},
+in \emph{Proceedings of the 43rd International Conference on Machine
+Learning}, Proc. Mach. Learn. Res. \textbf{306} (2026), 56442--56498.
+
+\bibitem{Pollak}
+H.~O. Pollak,
+\href{https://doi.org/10.1016/0097-3165(78)90058-4}{Some remarks on the
+Steiner problem},
+\emph{J. Combin. Theory Ser. A} \textbf{24} (1978), 278--295.
+
+\bibitem{RTvar}
+J.~H. Rubinstein and D.~A. Thomas,
+\href{https://doi.org/10.1007/BF02071984}{A variational approach to the
+Steiner network problem}, \emph{Ann. Oper. Res.} \textbf{33} (1991), 481--499.
+
+\bibitem{RTsix}
+J.~H. Rubinstein and D.~A. Thomas,
+\href{https://doi.org/10.1016/0097-3165(91)90073-P}{The Steiner ratio
+conjecture for six points},
+\emph{J. Combin. Theory Ser. A} \textbf{58} (1991), 54--77.
+
+\bibitem{RTcircle}
+J.~H. Rubinstein and D.~A. Thomas,
+\href{https://doi.org/10.1007/BF02187826}{The Steiner ratio conjecture
+for cocircular points}, \emph{Discrete Comput. Geom.} \textbf{7} (1992), 77--86.
+
+\bibitem{Tomar}
+T.~S. Tomar,
+\href{https://doi.org/10.5281/zenodo.23570499}{The Steiner ratio is at
+least 0.8564}, preprint, Zenodo (2026).
+
+\bibitem{Zeng}
+J.~Zeng,
+\href{https://hexagonmath.org/abs/2612.01790v1}{On the Steiner ratio
+conjecture of Gilbert and Pollak}, Hexagon:2612.01790v1 (2026).
+\end{thebibliography}

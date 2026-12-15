@@ -1,0 +1,354 @@
+\FloatBarrier
+\section{Extremal configurations and variations}\label{sec:variation}
+
+It remains to prove \BBB\ when \(V=I\). Fix the induction triple
+\((0,m,|K|)\) of \sect{sec:induction}. After removing repeated colors in
+\(K\), a putative counterexample has \(q=|K|\ge3\). We first make a
+compact choice that allows flat triangles. We will then vary an
+ordinary full tree in a positive development.
+
+\subsection{Two successive maxima}
+
+Fix the color set \(C\) and \(o\in C\). For the counterexample at hand
+take \(B=S(K)\), and choose \(R>B\) large enough to contain all the
+developed vertices in the closed ball of radius \(R\) about the origin.
+On a fixed label set \(I\) of size \(m\), vary the triangulation, the
+weak development, the coloring \(c\) and the section \(k:C\to I\)
+subject to
+\begin{equation}\label{eq:box}
+ [ijk]\ge0\ \text{on every oriented triangle},\quad
+ c\circ k=\mathrm{id}_C,\quad
+ \max_{i\in I}\norm{p_i}\le R,\quad S_p(k(C))\le B .
+\end{equation}
+Here and below \(K=k(C)\) is part of the choice. First maximize the
+deficit \(\Delta\). Among all maximizers of \(\Delta\), maximize \(Q\),
+where
+\begin{equation}\label{eq:peak}
+  \Delta=F_c-S_p(K),\qquad
+  Q(p)=\sum_{i\in I}\norm{p_i-p_{k(o)}}^2 .
+\end{equation}
+
+\begin{lemma}[Existence of an extremum]\label{lem:maximum}
+Both maxima are attained and the maximum deficit is positive.
+At such a configuration \(k\) minimizes \(S_p(k(C))\) for the fixed
+disk and coloring.
+\end{lemma}
+\begin{proof}
+For fixed discrete data the position variables range over a compact
+product of closed balls before the final constraint on \(S_p\).
+By Proposition~\ref{prop:metric} and the finite tree description in
+Lemma~\ref{lem:attain}, \(S_p(K)\) is continuous. The quantity \(F_c\)
+is the minimum of finitely many continuous costs, one for each color
+spanning tree with specified endpoints. The constraints are closed,
+and there are finitely many choices of discrete data. The initial
+counterexample is feasible. A shorter choice of representatives would
+remain feasible and strictly increase the deficit.
+\end{proof}
+
+\begin{lemma}[Removal of degeneracies]\label{lem:regular}
+Under the induction hypothesis for fewer than \(m\) vertices, no
+maximizer with positive deficit has a zero-length triangulation edge.
+Among the configurations attaining both maxima there is one with
+strictly positive area on every triangle.
+\end{lemma}
+
+The proof in \app{app:degenerate} either reduces a degenerate disk to
+smaller disks or changes the triangulation while preserving the metric
+quotient and both extremal values.
+
+Choose a positive extremum by Lemma~\ref{lem:regular}. The induction
+hypothesis for smaller prescribed sets now gives the full tree \(T\)
+of Lemma~\ref{lem:full}. Lemma~\ref{lem:radius} applies, so after a
+translation we have
+\begin{equation}\label{eq:slack}
+    r=k(o),\qquad p_r=0,\qquad
+    \max_{i\in I}\norm{p_i}\le |T|=S_p(K)\le B<R .
+\end{equation}
+Translation preserves both maxima. The strict slack in the coordinate
+constraint holds for \emph{all} marks. The constraint \(S_p(K)\le B\)
+may still be active and will be treated separately.
+
+\subsection{One triangulation containing all minimum trees}\label{sec:mesh}
+
+A \emph{candidate edge} is an unordered pair of marks occurring as an
+actual edge of at least one color minimum spanning tree. Let \(\E\) be
+the union of all such pairs, including every tie. Our aim is to include
+\(\E\) in one triangulation of the same metric disk.
+
+For a finite noncollinear point set in the plane, a Delaunay
+triangulation contains every edge of every Euclidean minimum spanning
+tree. To construct one, lift the points to \((p_i,\norm{p_i}^2)\),
+project the lower convex hull back to the plane and triangulate its
+polygonal faces. The resulting interpolant of the heights
+\(\norm{p_i}^2\) is convex.
+
+The development of our disk may overlap itself. Triangulating the
+planar point set would lose the distinction between sheets. We retain
+the property of the lifting construction that we need on the disk,
+namely convexity along chords.
+
+\begin{lemma}[Convex interpolation]\label{lem:lift}
+Every flat polygonal disk admits a triangulation with the same vertex
+set, development and intrinsic metric such that the piecewise affine
+function
+\[
+                H(x)=\sum_{i\in I}\beta_i(x)\norm{p_i}^2
+\]
+is convex along every chord parametrized by arc length.
+\end{lemma}
+
+The proof is in \app{app:lift}. Fix this triangulation from now on.
+Since the metric and vertex positions are unchanged, both \(\Delta\)
+and \(Q\) in~\eqref{eq:peak} retain their maximal values.
+
+\begin{prop}[Simultaneous inclusion]\label{prop:candidates}
+Every candidate edge is an edge of this triangulation, so \(\E\subseteq E\).
+\end{prop}
+\begin{proof}
+Fix \(ab\in\E\) and a color minimum spanning tree containing \(ab\).
+Deleting \(ab\) partitions the colors into two classes. For any mark \(i\),
+at least one of \(ai,ib\) reconnects the classes, whence
+\begin{equation}\label{eq:cut}
+         \max\{\rho(a,i),\rho(i,b)\}\ge \rho(a,b).
+\end{equation}
+An intermediate vertex on a shortest path would violate this inequality.
+Hence \(ab\) is a chord by Proposition~\ref{prop:straight}.
+
+Let \(x\) be its midpoint, \(z=p(x)\), and \(s=\rho(a,b)/2\).
+We claim that the closed intrinsic ball of radius \(s\) about \(x\)
+contains no marks except \(a,b\). If \(\rho(x,i)\le s\), both terms
+on the left of~\eqref{eq:cut} are at most \(2s\), so one is equal to
+\(2s\). Suppose it is \(\rho(a,i)\). Then \(\rho(x,i)=s\) and the
+path from \(a\) through \(x\) to \(i\) is shortest. It must continue
+from \(x\) along \(xb\). Indeed, the last point of any common initial
+part ending before \(b\) is a nonvertex with a disk or half-disk
+neighborhood, where the straight continuation is unique. Thus \(i=b\).
+Interchanging \(a,b\) gives the other case.
+
+\fig[.72]{ball}{A mark closer than \(s\) to the midpoint would give two
+shorter edges. In the equality case the shortest continuation from
+\(a\) through \(x\) has to reach \(b\).}
+
+Replace the heights by \(\norm{p_i-z}^2\). The interpolant changes by
+an affine function of \(p(x)\), hence remains convex on the chord.
+Whenever \(\beta_i(x)>0\), \(x\) and \(i\) share a closed triangle,
+so \(\norm{p_i-z}=\rho(x,i)\). Midpoint convexity gives
+\[
+ s^2\ \ge\ \sum_{i\in I}\beta_i(x)\norm{p_i-z}^2
+     =\sum_{i\in I}\beta_i(x)\rho(x,i)^2\ \ge\ s^2 .
+\]
+Equality is possible only when the support of \(x\) is contained in
+\(\{a,b\}\). The midpoint is not a vertex. Its support is therefore
+exactly \(\{a,b\}\), which is an edge of the triangulation.
+\end{proof}
+
+\subsection{Independent variations of a full tree}\label{sec:parameters}
+
+Orient \(T\) away from the root \(r\). For an oriented edge \(e=vw\)
+write \(s_e>0\) for its length and \(u_e\) for its developed unit
+direction from \(v\) to \(w\). A parameter is a vector
+\[
+ \xi=((x_e)_{e\in E(T)},(y_i)_{i\in I\setminus K})
+   \in\mathcal X:=\R^{E(T)}\times(\R^2)^{I\setminus K}.
+\]
+Give the tree vertices
+velocities \(\eta_r=0\) and \(\eta_w=\eta_v+x_eu_e\) for \(e=vw\).
+A tree has a unique path from the root to each vertex, so this prescription
+is consistent. The velocity of a mark is
+\[
+         v_i(\xi)=
+         \begin{cases}\eta_i,&i\in K,\\ y_i,&i\in I\setminus K.\end{cases}
+\]
+The parameters vary the lengths in the tree while keeping the directions
+fixed. Unselected marks move independently.
+
+\fig[.77]{twins}{Four leaves give five tree edges. If all four marks
+are selected, a triangulation also has five edges. The two edge sets
+play different roles in the variation.}
+
+\begin{lemma}\label{lem:dimension}
+The space \(\mathcal X\) has dimension \(2m-3=|E|\).
+The linear map \(\xi\mapsto(v_i(\xi))_{i\in I}\) is injective.
+\end{lemma}
+\begin{proof}
+If \(T\) has \(a\) junctions, the degree sum gives
+\(q+3a=2(q+a-1)\), so \(a=q-2\). Consequently
+\[
+                 \dim\mathcal X=(2q-3)+2(m-q)=2m-3 .
+\]
+Suppose all mark velocities vanish. If any junction moves, the moving
+junctions induce a nonempty finite forest. A vertex of degree at most
+one in that forest has at least two stationary neighbors in \(T\).
+Its velocity would be parallel to two nonparallel edge directions,
+which is impossible. All velocities vanish, and the recursion forces
+every \(x_e\) to vanish as well.
+\end{proof}
+
+\fig[.61]{detect}{A moving junction \(x\) with stationary neighbors
+\(u,v\) would have to move along both \(xu\) and \(xv\).}
+
+\begin{lemma}[A trial network for both signs]\label{lem:trial}
+For each \(\xi\in\mathcal X\) put \(p_i(t)=p_i+t v_i(\xi)\). For all
+sufficiently small \(|t|\) the new development is positive and
+\begin{equation}\label{eq:trial}
+ S_{p(t)}(K)\le S_p(K)+t\sum_{e\in E(T)}x_e .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write \(p_t=p(t)\). All signed triangle areas stay positive for small
+\(|t|\). Every junction
+\(w\) lies in the interior of the disk. In a local Euclidean chart
+around \(w\) choose \(w(t)\) continuously so that
+\[
+             p_t(w(t))=p(w)+t\eta_w,\qquad w(0)=w .
+\]
+The chart persists even when \(w\) lies on a triangulation edge,
+as shown in \app{app:chart}. For a leaf \(i\) put \(i(t)=i\).
+
+\fig[.75]{seam}{A junction originally on the edge \(ij\) may move into
+either incident triangle. The two-triangle chart selects the correct
+point over the prescribed position \(s'\).}
+
+For each edge \(vw\) of \(T\), the open segment contains no
+triangulation vertex. Equivalently,
+\[
+       \rho(v,w)<\rho(v,i)+\rho(i,w)
+                \qquad(i\in I\setminus\{v,w\}).
+\]
+By Proposition~\ref{prop:metric} these finitely many strict inequalities
+persist under small perturbations. Thus the new interval between
+\(v(t)\) and \(w(t)\) still has no vertex in its interior.
+
+Proposition~\ref{prop:straight} now applies to each moved edge. Its
+developed vector is \((s_e+tx_e)u_e\), with \(s_e+tx_e>0\) for small
+\(|t|\). The total length of this trial network is exactly the
+right-hand side of~\eqref{eq:trial}. No optimality of the moved tree
+is required.
+\end{proof}
+\subsection{Controlling all tied minimum trees}\label{sec:balanced}
+
+For \(ij\in\E\) put \(\ell_{ij}=\norm{p_j-p_i}\) and define the linear
+functional
+\[
+ L_{ij}(\xi)=\ip{\frac{p_j-p_i}{\ell_{ij}}}{v_j(\xi)-v_i(\xi)} .
+\]
+Proposition~\ref{prop:candidates} permits us to measure every candidate
+by its developed edge, also after a small perturbation of this
+triangulation. Projection onto its original direction gives the exact
+one-sided estimate, valid for either sign of \(t\),
+\begin{equation}\label{eq:proj}
+       \ell_{ij}(t)\ge\ell_{ij}+tL_{ij}(\xi).
+\end{equation}
+
+\fig[.60]{projection}{The projection of \(z+w\) onto the direction of
+\(z\) has signed length \(\norm z+\ip{z/\norm z}{w}\), a lower bound
+for \(\norm{z+w}\).}
+
+Every color minimum spanning tree has \(q-1\) edges and total length
+\(M_c\). Write
+\[
+                       \delta=\frac{M_c}{q-1}.
+\]
+We call \(\xi\) \emph{balanced} if there is a single \(\lambda\in\R\)
+such that
+\begin{equation}\label{eq:balance}
+      L_{ij}(\xi)=\lambda(\ell_{ij}-\delta)\qquad(ij\in\E).
+\end{equation}
+The choice of the right-hand side uses just two facts common to
+all minimizing trees. Every such tree \(A\) satisfies
+\[
+          \sum_{ij\in A}(\ell_{ij}-\delta)=M_c-(q-1)\delta=0 .
+\]
+Thus the same prescription cancels the linear terms in the projection
+bounds for every possible winner of a tie. We will first show what would
+follow from such a variation. Its existence will then be a question
+of linear algebra.
+
+\begin{lemma}[Comparison at a tie]\label{lem:comparison}
+For a balanced variation and sufficiently small \(|t|\),
+\[
+                        F_c(p(t))\ge F_c(p).
+\]
+\end{lemma}
+\begin{proof}
+There are finitely many color spanning trees with specified mark
+endpoints, and their lengths vary continuously. Each tree strictly
+above the minimum at \(t=0\) stays above some old minimizer for small
+\(|t|\). Hence every minimizer at \(t\) was already a minimizer at zero.
+
+Choose a tree \(A_t\) minimizing at the \emph{new} configuration. All
+its edges belong to \(\E\). By~\eqref{eq:proj} and~\eqref{eq:balance},
+\[
+\begin{aligned}
+ M_c(p(t))&=\sum_{ij\in A_t}\ell_{ij}(t)\\
+ &\ge \sum_{ij\in A_t}\bigl(\ell_{ij}
+                +t\lambda(\ell_{ij}-\delta)\bigr)\\
+ &=M_c+t\lambda\bigl(M_c-(q-1)\delta\bigr)=M_c .
+\end{aligned}
+\]
+Multiplication by \(h\) proves the assertion. Choosing a fixed old tree
+in the first line would give no lower bound on the new minimum.
+\end{proof}
+
+\subsection{The second maximum forces equality of lengths}
+
+A balanced variation cannot lower the cost of the minimum spanning
+tree, in either direction. The trial Steiner network, on the other hand,
+has length affine in \(t\). If its slope vanishes, both signs preserve
+the maximum deficit. This is where the choice of \(Q\) matters. Any
+nonzero motion of the marks with the root fixed strictly increases the
+average of the two new values of \(Q\).
+
+\begin{lemma}[Rigidity of balanced variations]\label{lem:immobile}
+At the chosen extremum every solution of~\eqref{eq:balance} has
+\(\xi=0\).
+\end{lemma}
+\begin{proof}
+Let \(a=\sum_{e\in E(T)}x_e\). Combining Lemmas~\ref{lem:trial}
+and~\ref{lem:comparison} gives, for both signs of sufficiently small \(t\),
+\[
+    S_{p(t)}(K)\le S_p(K)+ta,\qquad
+    \Delta(p(t))\ge\Delta(p)-ta .
+\]
+If \(a\ne0\), choose \(ta<0\). This choice preserves the bound
+\(S_{p(t)}(K)\le B\), and~\eqref{eq:slack} preserves the coordinate
+bound. The deficit strictly increases, a contradiction.
+
+Thus \(a=0\), and both signs are feasible. The first maximum forces
+\(\Delta(p(t))=\Delta(p)=\Delta(p(-t))\). We can therefore use the
+second maximum at both points. Since the root is stationary,
+\begin{equation}\label{eq:second}
+ 2Q(p)\ \ge\ Q(p(t))+Q(p(-t))
+   =2Q(p)+2t^2\sum_{i\in I}\norm{v_i(\xi)}^2 .
+\end{equation}
+For any sufficiently small nonzero \(t\), all mark velocities must
+vanish. Injectivity in Lemma~\ref{lem:dimension} gives \(\xi=0\).
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{theorem}[Equilateral triangulation]\label{thm:rigid}
+At a positive extremum with positive deficit, the union \(\E\) of the
+color minimum spanning trees is the entire edge set \(E\) of the
+chosen triangulation. All these edges have a common length \(d>0\).
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:immobile} twice to the linear map
+\[
+  L:\mathcal X\longrightarrow\R^{\E},\qquad
+       \xi\longmapsto(L_{ij}(\xi))_{ij\in\E}.
+\]
+With \(\lambda=0\) we obtain \(\ker L=\{0\}\). Hence
+\[
+           2m-3=\dim\mathcal X\le|\E|\le|E|=2m-3 .
+\]
+The inclusion in Proposition~\ref{prop:candidates} is an equality,
+and \(L\) is now an isomorphism.
+
+With \(\lambda=1\) prescribe \(L_{ij}(\xi)=\ell_{ij}-\delta\) on
+every edge. Surjectivity provides a solution. The same lemma forces
+the solution to be zero, so every \(\ell_{ij}=\delta\).
+\end{proof}
+
+The first application determines how many constraints are active. It
+is the resulting surjectivity that permits the second prescription.
+No independence assumption on the edge constraints is needed.

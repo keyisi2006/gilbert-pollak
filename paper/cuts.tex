@@ -1,0 +1,169 @@
+\FloatBarrier
+\section{Cut spaces and retriangulation}\label{app:cuts}
+
+\subsection{Shortest paths after cutting along the tree}
+
+Overlay the tree on the original triangulation in the abstract disk.
+There is a finite subdivision into closed convex polygons with each
+tree edge a union of small sides. To see finiteness, the intersection
+of a straight segment with a closed triangle is connected whenever
+it is nonempty. Indeed, between any two points in that triangle the
+segment in the triangle is shortest and unique by
+Proposition~\ref{prop:straight}. One can cut each original triangle by
+the supporting lines of its tree segments and add lines through the
+remaining marks and junctions as needed. Match all subdivisions of a
+shared side. Segments that lie along a shared side require only the
+subdivision at their endpoints.
+
+\fig[.79]{rooms}{Auxiliary lines subdivide an original triangle. The
+two sides of the solid tree segment remain separate. The dashed lines
+can be crossed, so the adjacent pieces are glued there.}
+
+Form a disjoint union of these closed polygons and glue along the paired
+small sides that do not belong to \(W\), including their endpoints.
+Only the original incidences are used. At each vertex of the subdivision
+this identifies the successive sectors connected by uncut sides. The
+result has precisely the copies and incidences of Definition~\ref{def:faces}.
+For \(\Om_T^+\) glue the two copies of each split leaf at that point.
+The lengths of steps within a polygon are Euclidean, and an identification
+has zero cost.
+
+\begin{proof}[Proof of Lemma~\ref{lem:runs}]
+A component of either cut space has finitely many closed convex pieces.
+Transitions are allowed along a finite union of closed sides and points.
+As in \app{app:metric}, a repeated piece permits a shortcut within that
+piece. The finitely many transition lists and compact sets of transition
+points give a shortest path between any two points of a component.
+
+Omit constant steps. A shortest path cannot revisit a point after a
+positive length, so splitting at marked copies gives only finitely many
+pieces. At an unmarked point the possible local models are a disk, a
+half-disk, and a closed \(120^\circ\) sector at a junction. All are
+convex. Every positive-length piece between consecutive marked visits
+therefore develops to a straight segment traversed in one direction.
+Its projection is a path in \(\Om\) of length equal to the Euclidean
+distance of its developed endpoints, hence a straight segment in
+the intrinsic metric.
+
+Suppose the open piece touches the tree. A straight path cannot pass
+through the apex of a sector of angle less than \(\pi\). At a point
+on a bank of a tree edge, the half-disk test forces the path to run
+along that bank locally. It cannot leave the bank at an interior point
+of the edge. Extending in both directions, the piece would have to
+join two marked endpoints of the same tree edge. This is impossible
+in a full tree with at least three leaves. Finally, any intermediate
+mark of the projected segment would have been a marked visit on the
+path by uniqueness of the segment. This proves vacancy.
+\end{proof}
+
+\subsection{A prescribed set of flat boundary vertices}
+
+A boundary vertex is \emph{flat} here if the total angle of the incident
+fan is \(\pi\). This local condition is stronger than collinearity of
+the developed boundary neighbors on a disk with overlapping sheets.
+
+\begin{lemma}[Retriangulation]\label{lem:erase}
+In a positively triangulated flat polygonal disk let \(J\subseteq I\)
+be any set containing all nonflat vertices. There is a triangulation
+with vertex set exactly \(J\) preserving the development and the
+intrinsic metric.
+\end{lemma}
+\begin{proof}
+We remove one vertex \(x\in I\setminus J\) at a time. In the developed
+fan about \(x\) choose a linear height above the boundary line through
+\(x\), positive on the inside. Denote its values relative to \(x\) by
+\(H_i\). In counterclockwise order take the first neighbor \(b\) of
+maximal height. The two end neighbors have height zero and some neighbor
+has positive height, by positivity of the triangles. The neighbors
+\(u,v\) immediately before and after \(b\) therefore satisfy
+\[
+             H_u<H_b,\qquad H_v\le H_b,\qquad H_u,H_v\ge0 .
+\]
+
+\fig[.79]{smooth}{Remove a spoke \(xb\) by a flip to \(uv\) when
+\([xuv]>0\). When \(u,x,v\) are collinear the two triangles merge into
+one triangle \(ubv\).}
+
+Put \(L=[xub]>0\), \(R=[xbv]>0\). Expanding determinants about \(x\)
+yields
+\[
+ H_b[xuv]=H_uR+H_vL,\qquad [ubv]=L+R-[xuv].
+\]
+In particular \([xuv]\ge0\) and
+\[
+          H_b[ubv]=(H_b-H_u)R+(H_b-H_v)L>0 .
+\]
+If \([xuv]>0\), the two triangles \(xub,xbv\) form a strictly convex
+quadrilateral. Flip \(xb\) to \(uv\), reducing the number of neighbors
+of \(x\) by one. If \([xuv]=0\), then \(H_u=H_v=0\). In the fan of
+angle \(\pi\), \(u,v\) are precisely the two end neighbors, with \(x\)
+strictly between them. Replace the two triangles by the single positive
+triangle \(ubv\) and remove \(x\).
+
+Each change is the identity in the local developed polygon and fixes
+its attaching sides pointwise. Paths crossing the changed part can be
+subdivided along either triangulation with the same length. Other flat
+vertices retain their local geometry. The strictly decreasing number of
+spokes ensures that each removal terminates, and induction gives the
+specified set \(J\).
+\end{proof}
+
+\subsection{The two types of cut}
+
+\begin{proof}[Proof of Lemmas~\ref{lem:slit} and~\ref{lem:cut}]
+A straight segment with vertex-free interior is simple, since each
+proper subarc has positive developed length. As proved above, its
+intersection with each triangle is connected. If it runs along an
+old edge for a positive length, local straight continuation along
+that edge persists up to the endpoint or a vertex. Otherwise the
+segment crosses finitely many old edges transversely.
+
+Make every crossing a temporary vertex. Divide each crossed triangle
+along the prescribed segment, triangulating the resulting convex
+polygons by diagonals. If the tip lies inside a triangle, join it to the
+vertices of that triangle and to the entrance point when needed. If it
+lies on a shared edge, subdivide both incident triangles. This can be
+done with positive triangles throughout. In a convex piece with marked
+points along its sides, first triangulate the polygon of extreme vertices,
+then split the incident triangle at each remaining side point.
+
+\fig[.73]{incision}{A local cut from \(a\) to \(t\). The three columns
+show a tip in a triangle, on an incident edge, and on the opposite edge.
+The lower row separates the two copies of \(a\).}
+
+Now separate the banks along the subdivided arc. These operations are
+topological operations in an ordinary disk, obtained, for instance,
+by drawing the initial triangulation on a convex polygon. For an arc
+ending inside, split the fan at its boundary start. At each successive
+interior step the old tip splits into two boundary vertices and the
+cyclic fan at the new tip opens into one interval. This is a slit in
+a disk and leaves a disk. More explicitly, a small polygonal neighborhood
+of the arc is a strip with a cap at the tip, meeting the old boundary
+in one interval. After the slit the neighborhood is still a disk and
+attaches to the unchanged remainder by the same complementary boundary
+arc. The start has two copies and the tip has one, of angle \(2\pi\).
+
+For a boundary-to-boundary arc, the arc and the two boundary paths
+form the two simple polygonal loops bounding the two sides of the cut.
+Each side is a disk. Each boundary path contains a vertex other than
+the two endpoints, since a boundary edge between those endpoints
+would be the unique straight segment joining them. Thus both sides
+have strictly fewer original vertices.
+
+In either construction all the subdivision vertices now lie on the
+boundary. A triangulation of a disk with all vertices on the boundary
+has a tree as dual graph, by Euler's formula and connectivity. Removing
+an end triangle and iterating gives the attachment description of
+Definition~\ref{def:disk}. Each copy of a temporary crossing on a
+bank has angle \(\pi\). Lemma~\ref{lem:erase} removes all such copies
+and keeps every prescribed vertex. In the second construction the
+chord is now one edge on each side.
+
+Gluing back preserves the lengths of paths and can only decrease the
+distance between two given points. To see equality on either side of
+an interior chord, take a shortest path between two points of that
+side. If it visits the other side, replace the portion between its
+first and last contacts with the chord by the corresponding subsegment
+of the chord. This replacement has no greater length and stays on the
+chosen side. The two distance inequalities prove equality.
+\end{proof}

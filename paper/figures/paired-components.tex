@@ -1,0 +1,38 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{203B55}
+\definecolor{teal}{HTML}{00776F}
+\definecolor{mist}{HTML}{DFEEF6}
+\definecolor{grayedge}{HTML}{8594A1}
+\definecolor{orange}{HTML}{BC520E}
+\definecolor{blue}{HTML}{3275A7}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position .58 with {\arrow{Stealth[length=4.2pt,width=4pt]}}}},
+  side/.style={draw=ink,line width=.8pt},
+  paid/.style={draw=teal,line width=1.8pt},
+  tree/.style={draw=orange,line width=1.22pt},
+  dot/.style={circle,inner sep=0pt,minimum size=5.15pt,draw=white,line width=.45pt,fill=ink},
+  every label/.style={inner sep=2pt,text=ink}]
+\foreach \panel in {0,1}{
+ \begin{scope}[xshift=\panel*6.1cm]
+ \coordinate(o) at (0,0);\coordinate(a)at (1.65,0);\coordinate(b)at (.825,1.42894);
+ \coordinate(c)at(-1.25,0);\coordinate(d)at(-.625,-1.08253);
+ \coordinate(x)at(.825,.47631);\coordinate(y)at(-.625,-.36084);
+ \fill[mist] (a)--(o)--(b)--cycle;
+ \fill[teal!8] (c)--(o)--(d)--cycle;
+ \draw[grayedge,dashed,line width=.7pt] (a)--(o)--(b)--cycle (c)--(o)--(d)--cycle;
+ \ifnum\panel=0
+ \draw[paid] (a)--(o)--(b);\draw[paid,draw=blue] (c)--(o)--(d);
+ \else
+ \draw[tree] (a)--(x)--(b) (x)--(o)--(y) (c)--(y)--(d);
+ \foreach\p in {x,y}{\node[dot,fill=orange,minimum size=4.6pt] at (\p){};}
+ \fi
+ \foreach \p/\pl in {a/right,b/above,c/left,d/below,o/above left}{\node[dot,label=\pl:$\p$] at (\p){};}
+ \end{scope}
+}
+\draw[ink,-{Stealth[length=5.5pt]}] (2.65,0)--(3.82,0);
+\end{tikzpicture}
+\end{document}

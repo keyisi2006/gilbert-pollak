@@ -1,0 +1,40 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{203B55}
+\definecolor{teal}{HTML}{00776F}
+\definecolor{mist}{HTML}{DFEEF6}
+\definecolor{grayedge}{HTML}{8594A1}
+\definecolor{orange}{HTML}{BC520E}
+\definecolor{blue}{HTML}{3275A7}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position .58 with {\arrow{Stealth[length=4.2pt,width=4pt]}}}},
+  side/.style={draw=ink,line width=.8pt},
+  paid/.style={draw=teal,line width=1.8pt},
+  tree/.style={draw=orange,line width=1.22pt},
+  dot/.style={circle,inner sep=0pt,minimum size=5.15pt,draw=white,line width=.45pt,fill=ink},
+  every label/.style={inner sep=2pt,text=ink}]
+\begin{scope}[scale=4.04]
+\pgfmathsetmacro{\h}{sqrt(3)/2}
+\coordinate(A)at(1,0);\coordinate(B)at(.5,\h);\coordinate(C)at(0,0);
+\coordinate(D)at(1.5,\h);\coordinate(E)at(-.5,\h);
+\coordinate(X)at({19.5/37},{23*\h/37});
+\coordinate(Y)at({36/37},{14*\h/37});
+\coordinate(Z)at({-.5/37},{7*\h/37});
+\fill[mist] (A)--(B)--(C)--cycle;
+\fill[teal!7] (B)--(A)--(D)--cycle;
+\fill[blue!6] (B)--(C)--(E)--cycle;
+\draw[side](A)--(D)--(B)--(E)--(C)--cycle;
+\draw[paid](A)--(B);\draw[blue,line width=1.8pt](B)--(C);
+\draw[tree,line width=1.48pt] (Z)--(X)--(Y) (X)--(B);
+\node[dot,fill=orange,label=below:$x$] at (X){};
+\node[dot,fill=orange,label={[yshift=4pt]above:$x_A$}] at (Y){};
+\node[dot,fill=orange,label={[yshift=3pt]above:$x_C$}] at(Z){};
+\foreach \p/\pl in {A/below,B/above,C/below}{\node[dot,label=\pl:$\p$]at(\p){};}
+\node[dot,label=above:$A+B-C$] at (D){};
+\node[dot,label=above:$B+C-A$] at (E){};
+\end{scope}
+\end{tikzpicture}
+\end{document}

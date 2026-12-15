@@ -1,0 +1,236 @@
+\FloatBarrier
+\section{Local rigidity without a second extremum}\label{app:rigidity}
+
+The second maximum in \sect{sec:variation} rules out every nonzero
+balanced variation. For an equality case the configuration
+is given in advance. The ratio is maximal, but the quadratic functional
+\(Q\) need not be. We shall show that a local maximum of the ratio
+forces an equilateral triangulation on a subdisk containing all the
+leaves.
+
+\subsection{The local rigidity theorem}
+
+Suppose the marks of a flat polygonal disk are precisely its vertices,
+and let \(K\) consist of one representative of each of \(q\ge3\) colors.
+Let \(T\) be an embedded full tree on \(K\) of length \(S_p(K)\).
+Assume that each edge is straight and its open segment lies in the
+interior of the disk. Fix a triangulation
+as in \sect{sec:mesh}, so that every edge occurring in a color minimum
+spanning tree belongs to its edge set \(E\). A \emph{subdisk} is a
+nonempty collection of triangles connected across common edges,
+together with their edges and vertices.
+
+We use the variations \(\xi\in\mathcal X\) of \sect{sec:parameters}.
+Write \(p_\xi=p+v(\xi)\), keeping the coloring and the representatives
+fixed. For this appendix let \(F(\xi)\) denote either \(hM_c(p_\xi)\)
+or \(F_{*,c}(p_\xi)\), and put \(S(\xi)=S_{p_\xi}(K)\).
+
+\begin{theorem}[Local rigidity]\label{thm:local-rigidity}
+If \(F(\xi)/S(\xi)\) has a local maximum at \(\xi=0\), there are
+a subdisk \(L\) and a color minimum spanning tree \(W_+\) of the
+original disk such that
+\[
+   K\subseteq V(L),\qquad E(W_+)\subseteq E(L),\qquad
+   \ell_e=\frac{M_c}{q-1}\quad(e\in E(L)).
+\]
+\end{theorem}
+
+In particular the hypothesis holds whenever \(F(0)=S(0)\). Indeed,
+the disk inequalities give \(F(\xi)\le S(\xi)\) throughout a
+neighborhood of zero.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local-rigidity}]
+Put \(\lambda=F(0)/S(0)\). Write \(x_f\) for the increment of the
+length of \(f\in E(T)\) in the parameter \(\xi\). Local maximality
+and the trial tree of Lemma~\ref{lem:trial} give
+\begin{equation}\label{eq:local-bound}
+ F(\xi)\le\lambda S(\xi)\le F(0)+B(\xi),\qquad
+ B(\xi)=\lambda\sum_{f\in E(T)}x_f .
+\end{equation}
+The estimate holds on a neighborhood of zero in \(\mathcal X\).
+Indeed, the local charts and the finitely many strict inequalities in
+the proof of Lemma~\ref{lem:trial} persist under all sufficiently small
+changes of the parameters.
+
+The proof has four steps. We shall prescribe the length derivatives
+of the triangulation edges independently. The value of \(B\) when
+just one derivative is nonzero will tell us which triangles to retain.
+
+\subsection{Independent variations and positive coefficients}
+
+\keypar{Step 1. The edge length map is invertible}
+For \(e=ij\) write \(z_e=p_j-p_i\) and
+\(w_e(\xi)=v_j(\xi)-v_i(\xi)\). Extend the map of
+\sect{sec:balanced} to \emph{all} triangulation edges by setting
+\[
+ A:\mathcal X\longrightarrow\R^E,\qquad
+ (A\xi)_e=\ip{z_e/\ell_e}{w_e(\xi)} .
+\]
+Projection gives
+\(\ell_e(\xi)=\norm{z_e+w_e(\xi)}\ge\ell_e+(A\xi)_e\),
+strictly if \(w_e(\xi)\) is not parallel to \(z_e\).
+
+Suppose \(A\xi\ge0\) coordinatewise. For small \(t>0\) choose a color
+minimum spanning tree \(W\) at \(p_{t\xi}\). By the finiteness argument
+in Lemma~\ref{lem:comparison}, \(W\) was already minimizing at \(p\).
+No edge of \(W\) shortens, and each edge with \(w_e(\xi)\ne0\)
+strictly lengthens. For either cost,
+\[
+                 F(0)\le F(t\xi)\le F(0)+tB(\xi).
+\]
+Thus \(B(\xi)\ge0\). If \(B(\xi)=0\), strict monotonicity gives
+\(w_e(\xi)=0\) on every edge of \(W\).
+
+Now let \(A\xi=0\). Applying the preceding observation to both signs
+gives \(B(\xi)=0\). The endpoints of any one edge of \(W\) therefore
+have equal velocities. In a triangle on this edge, the velocity of
+the third vertex minus the common velocity is perpendicular to both
+remaining sides, hence zero. Propagating across triangles gives a
+common velocity at all marks. The root is fixed, so
+Lemma~\ref{lem:dimension} gives \(\xi=0\). The same lemma gives
+\(\dim\mathcal X=|E|\), proving invertibility.
+
+\keypar{Step 2. The positive edges support a minimum spanning tree}
+For each unit coordinate vector \(\mathbf1_e\in\R^E\) put
+\[
+ y_e=A^{-1}\mathbf1_e,\qquad b_e=B(y_e),\qquad
+ E_+=\{e\in E:b_e>0\}.
+\]
+Step 1 gives \(b_e\ge0\). Call the edges in \(E_+\) \emph{positive}.
+Expanding \(A\xi\) gives
+\begin{equation}\label{eq:positive-coeff}
+                   B(\xi)=\sum_{e\in E_+}b_e(A\xi)_e .
+\end{equation}
+To avoid all edges of coefficient zero in a single tree, take
+\(\xi=\sum_{f\in E\setminus E_+}y_f\).
+Then \(B(\xi)=0\), while \((A\xi)_e\) equals \(1\) outside \(E_+\)
+and \(0\) on \(E_+\). Step 1 supplies an original minimizing tree \(W_+\) with
+\(w_e(\xi)=0\) on every one of its edges. Thus \(E(W_+)\subseteq E_+\).
+
+\fig[.73]{positive-edges}{Two unit equilateral triangles with \(a,a'\)
+of the same color. For the tripod on \(a,b,c\), the three positive
+edges are the sides of \(abc\) (left). The tree \(a'b,bc\) (right)
+is also minimizing, although \(a'b\) has coefficient zero.}
+
+In \figref{positive-edges} take \(K=\{a,b,c\}\). The tripod through
+the centroid has length \(\sqrt3=F(0)\) for either cost, so
+\(\lambda=1\). At each corner the two unit vectors pointing into the
+corner along its sides sum to \(\sqrt3\) times the unit vector from
+the centroid. The three contributions from the velocity of the
+junction cancel by the \(120^\circ\) condition. Thus
+\[
+           B(\xi)=\frac{(A\xi)_{ab}+(A\xi)_{bc}+(A\xi)_{ca}}{\sqrt3}.
+\]
+
+\subsection{The equilateral subdisk}
+
+\keypar{Step 3. The positive edges form a subdisk containing \(K\)}
+The following observation controls the way the positive edges meet.
+For \(f\in E\setminus E_+\) and \(e\in E_+\) we have
+\begin{equation}\label{eq:fixed-positive}
+                             w_e(y_f)=0 .
+\end{equation}
+Indeed, if \(w_e(y_f)\ne0\), then \((Ay_f)_e=0\) gives
+\(\ell_e(ty_f)>\ell_e\) for small \(t>0\). Fix such a \(t\) and set
+\(\xi=ty_f-\eta y_e\). For sufficiently small \(\eta>0\), continuity
+keeps \(e\) strictly longer than before. Every other edge has
+nonnegative derivative in the direction \(\xi\), so projection keeps
+its length at least its original value. Choosing a minimizing tree at
+\(p_\xi\) as in Step 1 gives \(F(\xi)\ge F(0)\). But
+\(B(\xi)=-\eta b_e<0\), contrary to~\eqref{eq:local-bound}.
+
+Start with an edge of \(W_+\) and build the triangulation outwards
+on both sides of this edge, adjoining one triangle at a time.
+This order is possible by the polygon description in
+Definition~\ref{def:disk}. Suppose we attach \(ijz\) along \(ij\),
+with \(z\) new. If \(iz\) is positive and \(jz\) has coefficient zero,
+use \(y_{jz}\). By~\eqref{eq:fixed-positive} the endpoints of the
+starting edge have equal velocities. All previously added edges have
+zero length derivative, so the propagation in Step 1 gives \(v_i=v_j\).
+The same identity on \(iz\) gives \(v_z=v_i\), contradicting
+\((Ay_{jz})_{jz}=1\).
+
+\fig[.77]{positive-triangles}{Attaching \(ijz\) to the part already
+built, starting from the bottom edge. On the left \(y_{jz}\) would
+give \(jz\) length derivative \(1\) although its endpoints move together.
+On the right two positive new sides force \(ij\) to be positive.}
+
+Thus the two new edges are either both positive or both of coefficient
+zero. In the former case \(ij\) must also be positive. Otherwise
+\eqref{eq:fixed-positive} applied to \(y_{ij}\) on \(iz,jz\) gives
+\(v_i=v_z=v_j\), again impossible. Consequently each attachment either
+adds no positive edges or adds a whole triangle along an existing
+positive edge.
+
+Suppose some leaf is incident to no positive edge. Give this leaf
+unit velocity towards its neighbor in \(T\), leaving every other
+vertex stationary. Subtract the velocity of the root throughout if
+necessary.
+Then \((A\xi)_e=0\) on \(E_+\), while \(B(\xi)=-\lambda\), contrary
+to~\eqref{eq:positive-coeff}. Thus every leaf is incident to a positive
+edge. Since \(q\ge3\), we have retained at least one triangle. The
+retained triangles form a subdisk \(L\) with \(E(L)=E_+\) and
+\(K\subseteq V(L)\).
+
+\keypar{Step 4. All edges of the subdisk have the same length}
+For the ordinary cost take \(d=M_c/(q-1)\), and for the refined cost
+take \(d=\delta_*\) from~\eqref{eq:offset}. By Step 1 choose \(x\) with
+\[
+                      (Ax)_e=\ell_e-d\qquad(e\in E).
+\]
+For small \(t\) of either sign, projection gives
+\[
+                   \ell_e(tx)\ge\ell_e+t(\ell_e-d).
+\]
+On any original minimizing tree the right sides sum to \(M_c\) for the
+ordinary choice of \(d\). For the refined choice their cost is at least
+\(F(0)\) by~\eqref{eq:list-bound}. Applying this to a minimizing tree
+at \(p_{tx}\) gives \(F(tx)\ge F(0)\). Hence \(tB(x)\ge0\) for both
+signs of \(t\) by~\eqref{eq:local-bound}, and \(B(x)=0\).
+
+If \(w_e(x)\) is not parallel to \(z_e\) for some \(e\in E_+\), fix
+a small \(t>0\). The bound on \(e\) is strict. As in Step 3, replace
+\(tx\) by \(\xi=tx-\eta y_e\) with \(\eta>0\) sufficiently small.
+The strict bound on \(e\) persists by continuity, and all other
+projection bounds are unchanged. Thus \(F(\xi)\ge F(0)\), whereas
+\(B(\xi)=-\eta b_e<0\). This contradiction proves
+\[
+              w_e(x)=(1-d/\ell_e)z_e\qquad(e\in E_+).
+\]
+Orient the sides of any retained triangle cyclically. The three edge
+vectors sum to zero, and so do their changes. Since the triangle has
+positive area, the edge vectors have only one independent linear
+relation. The three factors \(1-d/\ell_e\) are therefore equal.
+As \(d>0\), the side lengths agree. This equality propagates across
+common sides. The \(q-1\) edges of \(W_+\) lie in the subdisk and
+have total length \(M_c\), giving the asserted common length.
+\end{proof}
+
+\subsection{An alternative proof of the inequalities}\label{sec:alternative}
+
+Theorem~\ref{thm:local-rigidity} also allows us to omit the maximization
+of \(Q\) in the proof of either inequality. Maximize the deficit alone
+under~\eqref{eq:box}. The argument in \app{app:degenerate} still gives
+a positive development, since its changes of triangulation preserve
+the deficit. Take the full tree and the common triangulation as in
+\sect{sec:variation}, and place the root at the origin.
+
+To compare ratios, dilate \(p_\xi\) about the root by
+\(\alpha=S(0)/S(\xi)\). This restores the Steiner length \(S(0)\).
+By continuity \(\alpha\to1\), so the strict slack in~\eqref{eq:slack}
+keeps every vertex within the coordinate bound. Both costs are
+homogeneous of degree one. Maximality of the deficit therefore gives
+\[
+  \alpha F(\xi)-S(0)\le F(0)-S(0),\qquad
+  \frac{F(\xi)}{S(\xi)}\le\frac{F(0)}{S(0)} .
+\]
+Apply Theorem~\ref{thm:local-rigidity}. Under the induction hypothesis
+the subdisk \(L\) must fill the disk. Otherwise, in the tree of triangles
+choose a triangle farthest from \(L\). Its two boundary sides meet
+at a vertex belonging only to that triangle. The angle there is less
+than \(\pi\), so the proof of Lemma~\ref{lem:radius} places this
+vertex in \(K\), contradicting \(K\subseteq V(L)\).
+
+The whole triangulation is now equilateral. The estimate
+\eqref{eq:height} gives the ordinary inequality, and the lattice
+correction in \app{app:alternating} gives the refinement.

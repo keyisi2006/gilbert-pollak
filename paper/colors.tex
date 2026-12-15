@@ -1,0 +1,242 @@
+\FloatBarrier
+\section{Two forms of the colored inequality}\label{sec:colors}
+
+\subsection{Prescribed sets and a single tree}
+
+For a nonempty \(K\subseteq V\), let \(S(K)=S_\Om(K)\) be the minimum
+length of an ordinary tree connecting \(K\) in \(\Om\). The tree may use
+auxiliary vertices anywhere in \(X\). It has no free connections and
+need not visit \(V\setminus K\). We say that \(K\) \emph{covers the
+coloring} \(c\) if \(c(K)=C\).
+
+For fixed \(\Om,V\) consider the following two assertions. Both quantify
+over all colorings, with arbitrary finite color sets.
+\begin{align}
+ &F_c\le S_c &&\text{for every coloring }c. \tag{A}\label{eq:A}\\
+ &F_c\le S(K) &&\text{for every }\varnothing\ne K\subseteq V
+       \text{ and every coloring covered by }K. \tag{B}\label{eq:B}
+\end{align}
+For an individual \(K\), write \(\PV(K)\) for the \emph{single-tree
+bound} in \BBB. Thus
+\[
+ \PV(K)\quad\Longleftrightarrow\quad
+ \forall c:V\twoheadrightarrow C,\quad c(K)=C\ \Longrightarrow\ F_c\le S(K).
+\]
+All marks remain available in computing \(F_c\).
+
+\begin{lemma}[Attainment]\label{lem:attain}
+Both \(S(K)\) and \(S_c\) are attained.
+\end{lemma}
+\begin{proof}
+Reduce a connected graph on \(K\) to a tree. Remove auxiliary leaves
+and suppress auxiliary vertices of degree two, using the triangle
+inequality. For \(k=|K|\ge2\) the remaining \(s\) auxiliary vertices
+satisfy \(k+3s\le 2(k+s-1)\), so \(s\le k-2\).
+There are finitely many tree types, and for each type the length is
+continuous on the compact space \(X^s\). For a singleton take the empty
+edge set. For \(S_c\), partition \(V\) by the components of the paid
+graph. Each part can be connected by an ordinary shortest tree on that
+part. Only finitely many partitions need be considered.
+\end{proof}
+
+\fig[.62]{prune}{Remove the auxiliary leaf \(u\), then replace \(av,vt\)
+by \(at\). Neither operation increases the length.}
+
+\fig[.90]{two-costs}{A \(4\times1\) rectangle with \(b_1,b_2\) of the
+same color. The two short edges on the left connect the colors. The tree
+on the right connects \(K=\{a,b_1,c\}\) without any free connection.}
+
+For the rectangle in \figref{two-costs}, \(M_c=S_c=2\). A paid component
+containing both \(a\) and \(c\) has length at least \(4\). Otherwise the
+two components must each reach the shared color at cost at least \(1\).
+Yet every covering set contains both \(a\) and \(c\), so \(S(K)\ge4\).
+To pass from \BBB\ to \AAA\ we need the freedom to change the coloring.
+
+\subsection{Combining several prescribed sets}
+
+\begin{lemma}[Composition]\label{lem:composition}
+Suppose \(\PV(K_j)\) holds for \(1\le j\le s\). Fix a coloring
+\(c:V\twoheadrightarrow C\). For each \(j\), join every pair of colors
+in \(c(K_j)\). If the resulting graph on \(C\) is connected, then
+\begin{equation}\label{eq:comp}
+                      F_c\le\sum_{j=1}^s S(K_j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On \(V\) keep the free connections of \(c\) throughout. Initially also
+put a clique on each \(K_j\). These cliques record only connectivity.
+We replace them in order by mark networks \(H_j\), maintaining connectivity
+of the whole graph.
+
+At step \(j\), delete the clique on \(K_j\). Define \(c_j\) by the
+components of the graph consisting of the original free connections,
+the networks \(H_1,\ldots,H_{j-1}\), and the cliques on
+\(K_{j+1},\ldots,K_s\). Every component meets \(K_j\), since putting back
+a clique on \(K_j\) connects the graph. Hence \(K_j\) covers \(c_j\).
+For a color minimum spanning tree \(H_j\) of \(c_j\) we have
+\[
+                      F(H_j)=F_{c_j}\le S(K_j)
+\]
+by \(\PV(K_j)\). Inserting \(H_j\) restores connectivity.
+
+After the last step the paid edges alone, together with the original
+free connections, connect the colors. Keeping repeated edges in the
+length list, Lemma~\ref{lem:cost} gives
+\[
+  F_c\le F(H_1\sqcup\cdots\sqcup H_s)
+      \le\sum_{j=1}^s F(H_j)\le\sum_{j=1}^s S(K_j). \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:eq}
+For a fixed marked disk, \AAA\ and \BBB\ are equivalent.
+\end{corollary}
+\begin{proof}
+If \(K\) covers \(c\), any ordinary tree connecting \(K\) connects the
+colors, so \(S_c\le S(K)\). This proves \(\AAA\Rightarrow\BBB\).
+Conversely, take a network realizing \(S_c\). Let \(K_j\) be the marks
+of its successive paid components, omitting components without marks.
+These sets satisfy the connectivity hypothesis of
+Lemma~\ref{lem:composition}, and each \(S(K_j)\) is at most the length
+of the corresponding component. Summing proves \AAA.
+\end{proof}
+
+\begin{corollary}[Splitting at a mark]\label{cor:join}
+If \(K_1\cup K_2\) covers \(c\), \(K_1\cap K_2\ne\varnothing\), and
+\(\PV(K_1),\PV(K_2)\) hold, then \(F_c\le S(K_1)+S(K_2)\).
+\end{corollary}
+\begin{proof}
+The two cliques on colors meet in at least one color and cover \(C\).
+Apply Lemma~\ref{lem:composition}.
+\end{proof}
+
+\begin{example}[The order of the two choices]\label{ex:order}
+Give five marks \(A,B,C,D,O\) distinct colors. Take
+\(K_1=\{A,B,O\}\) and \(K_2=\{C,D,O\}\) at the vertices of the convex
+pentagon in \figref{replace}. The four shortest pair lengths are
+\(BC=2\), \(AB=CD=5\) and \(DO=4\sqrt2\).
+
+\fig[.99]{replace}{Successive choices for \(K_1,K_2\), followed on the
+right by the result of independent choices. The coordinates in the order
+\(A,B,C,D,O\) are \((-1,4),(3,7),(5,7),(9,4),(5,0)\).}
+
+Keeping the clique on \(K_2\) gives the classes
+\(\{A\},\{B\},\{C,D,O\}\), so \(H_1=\{AB,BC\}\).
+Keeping \(H_1\) in the second step gives
+\(\{A,B,C\},\{D\},\{O\}\), so \(H_2=\{CD,DO\}\).
+Had we kept the original clique on \(K_1\) for that second choice, we
+would have obtained \(\{BC,CD\}\). Combining this with \(H_1\) would
+pay twice for \(BC\) and leave \(O\) isolated.
+\end{example}
+
+\subsection{Induction and the structure of a shortest tree}\label{sec:induction}
+
+We prove \BBB\ by induction on the triple
+\[
+             (e,m,|K|)=\bigl(|V\setminus I|,|I|,|K|\bigr)
+\]
+in lexicographic order. For every smaller triple we may use the
+single-tree bound for \emph{all} colorings. The order allows a cut
+to create new vertices as long as it removes an extra mark.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Reduction & Entry decreased\\
+\midrule
+Turn an extra mark into a vertex & \(e\)\\
+Cut along an interior chord or split a degenerate disk & \(m\)\\
+Drop a duplicate representative or split a tree at a mark & \(|K|\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+When \(e=0\) we include \emph{weak developments}, for which
+\([ijk]\ge0\), and the single edge. This will let us take limits in
+\sect{sec:variation}. The intrinsic distance may then be a pseudometric,
+but Lemma~\ref{lem:attain} and the composition argument still apply.
+
+One color costs zero. With two colors, two differently colored marks in
+\(K\) can be joined by one edge of length at most \(S(K)\). If two members
+of \(K\) have the same color, delete one from \(K\), leaving \(V\)
+unchanged. The smaller set still covers \(c\), and its Steiner length
+cannot increase. We may therefore assume \(q\ge3\) and
+\[
+       K=k(C),\qquad k:C\longrightarrow V,\qquad c\circ k=\mathrm{id}_C .
+\]
+For a fixed coloring for which \BBB\ fails, choose the representatives
+to minimize \(S(K)\). The strict inequality \(S(K)<F_c\) persists.
+
+The next lemma concerns positive developments. In the branch \(e=0\)
+we will apply it only \emph{after} choosing a positive extremum in
+\sect{sec:variation}. This order avoids any assumption of general
+position at a limit.
+
+\begin{definition}[Full tree]
+A tree on \(K\) is \emph{full} if its leaves are precisely \(K\), all
+remaining vertices are interior vertices of degree three, and the
+outgoing directions at each such vertex make pairwise angles of
+\(120^\circ\). We call the latter vertices \emph{junctions}.
+\end{definition}
+
+\begin{lemma}[Reduction to a full tree]\label{lem:full}
+Suppose \(\Om\) is a flat polygonal disk, the single-tree bound holds
+for smaller prescribed sets, and \(K\) is a minimizing choice of
+representatives with \(S(K)<F_c\). There is an embedded full tree \(T\)
+of length \(S(K)\) meeting \(V\) exactly in \(K\). Each edge is straight,
+and its open segment lies in the interior of the disk.
+\end{lemma}
+\begin{proof}
+Choose a shortest tree, contract edges of length zero, prune auxiliary
+leaves and suppress auxiliary vertices of degree two. Realize each edge
+by a shortest path in the disk.
+
+\keypar{The tree is embedded}
+If two different points of the abstract tree coincide in \(X\), subdivide
+as needed and identify the two points. The path between them becomes a
+cycle of positive length. Deleting an edge shortens the network while
+preserving connectivity. Distinct edges may still cross in the developed
+plane.
+
+\Needspace{6\baselineskip}
+\keypar{A representative cannot separate two branches}
+If \(a\in K\) has degree at least two, split off one branch at \(a\),
+keeping \(a\) in both trees \(T_1,T_2\). Every branch contains a leaf
+in \(K\). Hence the two prescribed sets \(K_1,K_2\) are proper subsets
+of \(K\) meeting at \(a\). Corollary~\ref{cor:join} gives
+\[
+  F_c\le S(K_1)+S(K_2)\le |T_1|+|T_2|=S(K),
+\]
+a contradiction. Thus every representative is a leaf.
+
+\keypar{No further mark can lie on the tree}
+Suppose \(b\in V\setminus K\) lies on the tree. Subdivide at \(b\)
+if necessary. Let \(a\in K\) represent the color of \(b\). Replace
+\(a\) by \(b\) and delete the pendant edge at \(a\). The remaining
+tree connects the new representatives and has strictly smaller length,
+contrary to the minimizing choice of \(K\).
+
+\keypar{The angles at a junction}
+Every open edge avoids the triangulation vertices, so it is straight by
+Proposition~\ref{prop:straight}. At an auxiliary vertex \(x\) take two
+rays meeting at an angle \(\theta<120^\circ\). Choose nearby points
+\(u,v\), one on each ray. Move their common junction a distance \(t\)
+along the bisector to \(y\), keeping \(x\) connected to \(y\).
+The length \(g(t)=|xy|+|yu|+|yv|\) has first variation
+\[
+     g'(0+)=1-2\cos(\theta/2)<0 .
+\]
+The construction fits in a disk or a half-disk. Thus every pair of rays
+makes an angle of at least \(120^\circ\). Three such rays cannot fit in
+a half-plane. In the interior there are exactly three and their angles
+are equal.
+
+\fig[.70]{angles}{The replacement \(xy,yu,yv\) shortens the two
+segments \(xu,xv\) when the angle at \(x\) is less than \(120^\circ\).}
+
+Since \(q\ge3\), every edge has an interior junction at one end.
+If its open segment touched the boundary, straight continuation
+would force it to follow the boundary all the way to that junction,
+since no vertex intervenes. This is impossible.
+\end{proof}

@@ -1,0 +1,44 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{203B55}
+\definecolor{teal}{HTML}{00776F}
+\definecolor{mist}{HTML}{DFEEF6}
+\definecolor{grayedge}{HTML}{8594A1}
+\definecolor{orange}{HTML}{BC520E}
+\definecolor{blue}{HTML}{3275A7}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position .58 with {\arrow{Stealth[length=4.2pt,width=4pt]}}}},
+  side/.style={draw=ink,line width=.8pt},
+  paid/.style={draw=teal,line width=1.8pt},
+  tree/.style={draw=orange,line width=1.22pt},
+  dot/.style={circle,inner sep=0pt,minimum size=5.15pt,draw=white,line width=.45pt,fill=ink},
+  every label/.style={inner sep=2pt,text=ink}]
+\pgfmathsetmacro{\h}{sqrt(3)/2}
+\begin{scope}[scale=2.14]
+\coordinate(C) at (0,0);\coordinate(B) at (1,0);\coordinate(A) at (.5,\h);
+\coordinate(D) at (1.72,0);\coordinate(E) at (1.36,{-.72*\h});
+\coordinate(F) at (-.72,0);\coordinate(G) at (-.36,{-.72*\h});
+\foreach \a/\b/\c/\col in {A/C/B/teal,D/B/E/blue,F/C/G/orange}{
+  \fill[\col!7] (\a)--(\b)--(\c)--cycle;
+  \draw[grayedge,densely dashed,line width=.7pt](\c)--(\a);
+  \draw[\col,line width=1.65pt] (\a)--(\b)--(\c);}
+\foreach \a in {A,B,C,D,E,F,G}\node[dot] at (\a){};
+\end{scope}
+\draw[grayedge!60,line width=.55pt](4.53,-1.39)--(4.53,1.82);
+\begin{scope}[shift={(5.67,-.62)},scale=1.94]
+\foreach \j in {0,...,2}{
+  \fill[mist] (\j,0)--({\j+.5},\h)--({\j+1},0)--cycle;
+  \fill[teal!7] ({\j+.5},\h)--({\j+1.5},\h)--({\j+1},0)--cycle;
+  \draw[grayedge,line width=.66pt] (\j,0)--({\j+1},0)
+                       ({\j+.5},\h)--({\j+1.5},\h);}
+\draw[paid] (0,0)--(.5,\h)--(1,0)--(1.5,\h)--(2,0)--(2.5,\h)--(3,0)--(3.5,\h);
+\foreach \j in {0,...,3}{
+  \node[dot] at (\j,0){};\node[dot] at ({\j+.5},\h){};}
+\end{scope}
+\node[text=ink] at (1.07,-1.93) {Equilateral pairs, \(n=7\)};
+\node[text=ink] at (9.065,-1.93) {Two rows, \(n=8\)};
+\end{tikzpicture}
+\end{document}

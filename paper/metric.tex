@@ -1,0 +1,109 @@
+\clearpage
+\section{Intrinsic distance and straight segments}\label{app:metric}
+
+We give the metric details of \sect{sec:disks}. In the first proof we
+allow a weak development. In particular coordinates of distinct
+vertices may agree, and a whole triangle may be mapped onto a segment.
+
+\begin{proof}[Proof of Proposition~\ref{prop:metric}]
+The Euclidean triangle inequality gives
+\(\rho_p(x,y)\ge\norm{p(x)-p(y)}\). If the endpoints lie in a common
+closed simplex, the segment there attains equality.
+
+Describe a path by the ordered list of closed simplices used for its
+successive steps. If a simplex occurs twice, the portion from its
+first entrance to its last exit can be replaced by a single step in
+that simplex without increasing length. Repetition of this operation
+leaves a list of distinct simplices. There are finitely many such lists.
+For a fixed list the points at which the simplex changes range over
+a product of compact intersections. The path length attains its
+minimum on every nonempty such product. Taking the smallest value
+over the lists proves attainment. For a positive development, each
+closed simplex is mapped injectively. A path of zero length is
+therefore constant. In the weak case the same construction gives a
+pseudometric.
+
+For joint continuity, let \((p_n,x_n,y_n)\to(p,x,y)\). On a subsequence
+realizing the lower limit of the distances choose shortest paths with
+one fixed list and with all the transition points converging. Every
+incidence condition is closed. The limiting path gives
+\[
+        \rho_p(x,y)\le\liminf_n\rho_{p_n}(x_n,y_n).
+\]
+Conversely, take a shortest path for \(p,x,y\) and use its same
+abstract steps for \(p_n\). For large \(n\), \(x_n\) and \(x\) lie in a
+common closed simplex, because the union of the finitely many closed
+simplices missing \(x\) is closed and misses \(x\). The same holds
+at \(y\). Adjoin the two endpoint steps, whose lengths tend to zero.
+This proves the reverse upper-limit inequality. The compact abstract
+topology and the metric topology agree in the positive case, since
+the identity from the compact space to the metric space is continuous.
+\end{proof}
+
+\begin{lemma}[A separating edge]\label{lem:separate}
+If two points of a triangulated disk do not lie in a common triangle,
+an interior edge separates them strictly and belongs to a triangle
+containing the first point.
+\end{lemma}
+\begin{proof}
+The triangles containing either point form a connected subtree of the
+dual tree. At a vertex these are the successive triangles of its fan.
+Take a shortest chain of adjacent triangles from one subtree to the
+other and use its first common edge. Neither point lies on that edge,
+since otherwise the chain could be shortened. Deleting the corresponding
+dual edge separates the two subtrees.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:straight}]
+The development is a Euclidean chart at a point inside a triangle. At
+an interior point of an edge the chart is a disk or half-disk, since
+the incident triangles develop on opposite sides if there are two.
+A shortest path cannot turn in any such neighborhood. Hence, when
+there is no intermediate vertex, the development of a shortest path
+has a constant direction, and its length is the developed distance.
+
+For uniqueness, suppose the developed distance equals \(\rho(x,y)\).
+Every shortest path then has the same developed position at any given
+arc length \(t\). Suppose two such paths have different points \(u,v\)
+at time \(t\). They cannot share a triangle, by injectivity there.
+Let \(e\) be the separating edge of Lemma~\ref{lem:separate} incident
+to a triangle containing \(u\). At least one of the two initial paths
+up to time \(t\) meets \(e\), and at least one of the two remaining
+paths meets \(e\). Thus at times \(t_1\le t\le t_2\) the common
+developed straight path is in the segment \(p(e)\). By convexity
+\(p(u)\in p(e)\). Injectivity in the triangle containing \(u,e\)
+would give \(u\in e\), a contradiction. Each point of the metric
+interval belongs to some shortest path by attainment and concatenation.
+This proves the claimed parametrization.
+
+Finally, a straight path meeting an open boundary edge at an interior
+time must follow the diameter of a half-disk locally. It stays on that
+edge until an endpoint or a vertex. A chord with such a contact is
+the whole boundary edge.
+\end{proof}
+
+\begin{remark}[Equal images]\label{rem:images}
+All these statements use the abstract disk. Equality \(p_i=p_j\) for
+two vertices in different sheets need not imply \(\rho(i,j)=0\).
+Only metric zeroes are identified in \app{app:degenerate}.
+\end{remark}
+
+\subsection{Local coordinates under perturbation}\label{app:chart}
+
+We justify the choice of a moving junction in Lemma~\ref{lem:trial}.
+Write \(p_t=p(t)\) for a continuous family of positive developments
+of a fixed triangulation, with \(p_0=p\). Let \(w\) be an interior
+point of \(X\) and let \(z(t)\) be any continuous planar path with
+\(z(0)=p(w)\). For small \(|t|\) we can lift \(z(t)\) continuously
+near \(w\), with \(p_t(w(t))=z(t)\) and \(w(0)=w\).
+
+If \(w\) is inside a triangle, use the inverse affine map on that
+triangle. Otherwise \(w\) lies in the open common edge of two triangles.
+Their union develops injectively because the two third vertices lie
+on opposite sides of the common edge. Choose a small closed ball about
+\(p(w)\) inside the developed union and disjoint from its four outer
+sides. For small \(|t|\) the sides still miss the ball and the image of
+the common edge still meets its interior. Hence the union continues
+to cover the ball. The inverse affine maps on the two triangles depend
+continuously on \(t\) and agree along the moving edge. Together they
+give a continuous inverse on the ball, which we apply to \(z(t)\).

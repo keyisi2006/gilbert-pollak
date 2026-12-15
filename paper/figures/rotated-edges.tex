@@ -1,0 +1,38 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{203B55}
+\definecolor{teal}{HTML}{00776F}
+\definecolor{mist}{HTML}{DFEEF6}
+\definecolor{grayedge}{HTML}{8594A1}
+\definecolor{orange}{HTML}{BC520E}
+\definecolor{blue}{HTML}{3275A7}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position .58 with {\arrow{Stealth[length=4.2pt,width=4pt]}}}},
+  side/.style={draw=ink,line width=.8pt},
+  paid/.style={draw=teal,line width=1.8pt},
+  tree/.style={draw=orange,line width=1.22pt},
+  dot/.style={circle,inner sep=0pt,minimum size=5.15pt,draw=white,line width=.45pt,fill=ink},
+  every label/.style={inner sep=2pt,text=ink}]
+\coordinate (x) at (0,0);\coordinate(y) at (2.15,0);
+\coordinate(a) at (-.5375,.930978);\coordinate(b) at (-.5375,-.930978);
+\coordinate(c) at (2.6875,.930978);\coordinate(d) at (2.6875,-.930978);
+\foreach \p/\q/\lab/\place in {a/x/1/right,b/x/2/right,x/y/3/above,y/c/4/left,y/d/5/left}{
+ \draw[tree,flow] (\p)--(\q);
+ \path (\p)--(\q) node[midway,\place=2pt,text=ink] {$s_{\lab}$};
+}
+\foreach \p in {a,b,c,d}{\node[dot] at(\p){};}
+\foreach \p in {x,y}{\node[dot,fill=orange] at(\p){};}
+\draw[grayedge,-{Stealth[length=5pt]}] (3.25,0)--(4.15,0);
+\begin{scope}[xshift=4.8cm]
+\foreach \start/\stop/\lab in {0/1/1,1/2/2,2/4/3,4/5/4,5/6/5}{
+ \draw[tree,flow] (1.075*\start,0)--(1.075*\stop,0) node[midway,above=2pt,text=ink] {$s_{\lab}$};
+}
+\foreach \p in {0,1,2,4,5,6}{\node[dot,minimum size=4pt] at (1.075*\p,0){};}
+\draw[teal,line width=.85pt,{Stealth[length=4pt]}-{Stealth[length=4pt]}] (0,-.55)--(6.45,-.55) node[midway,fill=white,inner sep=2pt] {$|T|$};
+\draw[teal,line width=1.2pt,-{Stealth[length=5pt]}] (2.68,.8)--(3.77,.8) node[right] {$u$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

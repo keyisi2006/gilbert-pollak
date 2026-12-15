@@ -1,0 +1,208 @@
+\thispagestyle{plain}
+\pdfbookmark[1]{Introduction}{opening}
+\markboth{Introduction}{}
+\begin{center}
+ {\LARGE\bfseries An alternating-sum refinement of the\\[2pt]
+ Gilbert--Pollak inequality and its equality cases\par}
+ \vspace{4pt}
+ {\large Yisi Ke\par}
+\end{center}
+\begin{abstract}
+For a finite planar point set, let \(S\) and \(M\) be the lengths of a
+Steiner minimal tree and a minimum spanning tree. We strengthen the
+Gilbert--Pollak inequality to \(4S^2\ge3M^2+D^2\), where \(D\) is the
+alternating sum of the minimum spanning tree edge lengths in
+nonincreasing order. Equality in \(S\ge(\sqrt3/2)M\) holds precisely when
+some minimum spanning tree admits a partition of its edges into pairs
+of sides of equilateral triangles. For an odd number of points the same
+criterion characterizes equality in the refinement. For each even
+cardinality the refinement has a unique equality configuration up to
+similarity, consisting of two staggered rows. We vary colored flat
+polygonal disks to obtain an equilateral triangulation. Barycentric
+coordinates give the ordinary bound. A lattice identity yields the
+parity correction and determines the equality cases.
+\end{abstract}
+
+\section*{Introduction}
+Let \(P\subset\R^2\) consist of \(n\ge2\) distinct points, which we call
+\emph{regular points}. Write \(M(P)\) for the length of a Euclidean
+minimum spanning tree on \(P\), and put
+\[
+  S(P)=\inf\{M(Q):P\subseteq Q\subset\R^2,\ Q\text{ finite}\}.
+\]
+Thus a network realizing \(S(P)\) may use auxiliary vertices. Gilbert
+and Pollak~\cite{GP} asked how small \(S(P)/M(P)\) can be. The
+equilateral triangle in \figref{two} gives the sharp constant.
+
+\begin{mainthm}[Gilbert--Pollak inequality]\label{main:gp}
+For every such \(P\),
+\[
+                 \frac{\sqrt3}{2}\,M(P)\le S(P).
+\]
+Consequently the Steiner ratio \(\inf_P S(P)/M(P)\) is \(\sqrt3/2\).
+\end{mainthm}
+
+\fig[.66]{two}{Two sides of a unit equilateral triangle have total
+length \(2\). Joining the three vertices to the centroid gives
+length \(\sqrt3\).}
+
+Let \(\ell_1\ge\cdots\ge\ell_{n-1}\) be the edge lengths of a minimum
+spanning tree on \(P\). We define their alternating sum by
+\[
+                 D(P)=\sum_{j=1}^{n-1}(-1)^{j-1}\ell_j .
+\]
+All minimum spanning trees on \(P\) give the same ordered list,
+as recalled in \sect{sec:lists}.
+
+\begin{mainthm}[Alternating-sum refinement]\label{main:refinement}
+For every such \(P\),
+\[
+                 4S(P)^2\ge3M(P)^2+D(P)^2 .
+\]
+\end{mainthm}
+
+When \(n\) is even, grouping successive terms of \(D(P)\) into
+differences leaves the last term unpaired. Thus
+\(D(P)\ge\ell_{n-1}>0\), and equality in Theorem~\ref{main:gp}
+is impossible. Equality in Theorem~\ref{main:refinement} is
+possible for every \(n\).
+
+\keypar{Pairings and rows}
+A spanning tree admits an \emph{equilateral pairing} if its edges
+can be partitioned into pairs \(ab,ac\) with
+\(|ab|=|ac|=|bc|\). Different pairs may have different lengths.
+For an integer \(k\ge0\), define the \emph{two-row configuration}
+\[
+  Z_k=\bigl\{(j,0),(j+\tfrac12,h): j=0,\ldots,k\bigr\},
+                          \qquad h=\sqrt3/2 .
+\]
+Here and throughout, similarities may include reflections.
+
+\begin{mainthm}[Equality cases]\label{main:equality}
+Let \(P\) consist of \(n\ge2\) distinct points in the Euclidean plane.
+\begin{enumerate}
+\item Equality in Theorem~\ref{main:gp} holds if and only if some
+minimum spanning tree on \(P\) admits an equilateral pairing.
+In particular \(n\) must be odd.
+\item If \(n\) is odd, equality in Theorem~\ref{main:refinement}
+is equivalent to equality in Theorem~\ref{main:gp}.
+\item If \(n=2k+2\) is even, equality in Theorem~\ref{main:refinement}
+holds if and only if \(P\) is similar to \(Z_k\).
+\end{enumerate}
+\end{mainthm}
+
+\fig[.91]{equality-cases}{Two cases of equality in
+Theorem~\ref{main:refinement}. On the left the three pairs of edges
+of a minimum spanning tree are shown in different colors. On the
+right a unit zigzag is a minimum spanning tree on \(Z_3\).}
+
+The two cases are related. Remove the rightmost point of \(Z_k\)
+for \(k\ge1\). The remaining zigzag has \(2k\) unit edges and is
+still a minimum spanning tree. Pairing consecutive edges gives
+\(k\) equilateral triangles. Thus every odd cardinality \(n\ge3\)
+also occurs in the equality case of Theorem~\ref{main:gp}.
+
+\subsection*{Related work}
+\pdfbookmark[2]{Related work}{related-work}
+Pollak~\cite{Pollak} proved the conjecture for four points, and Du,
+Hwang and Yao~\cite{DHY} for five. Rubinstein and Thomas developed
+a variational method~\cite{RTvar} and applied it to six
+points~\cite{RTsix} and to arbitrarily many points on a
+circle~\cite{RTcircle}. De Wet~\cite{WetThesis} treated sets of at most
+seven points. Ivanov and Tuzhilin~\cite[p.~3]{IT} report a proof for
+eight points in a thesis by Kirszenblat.
+
+Du and Hwang~\cite{DH} proposed a general proof using the
+characteristic area of a Steiner tree. Difficulties with this construction,
+in particular with continuity under degeneration, are discussed
+in~\cite{WetThesis,IKMS,ITgap,IT}. Among the general lower bounds for
+\(S/M\) are \(0.74309\ldots\) due to Chung and Hwang~\cite{CH},
+\(4/5\) due to Du and Hwang~\cite{DHbound}, and \(0.82416\ldots\)
+due to Chung and Graham~\cite{CG}. Ke et al.~\cite{Ke} and
+Tomar~\cite{Tomar} report computer-assisted bounds of \(0.8559\)
+and \(0.8564\), respectively.
+
+Two geometric results are particularly relevant here. Ivanov and
+Tuzhilin~\cite{ITpoly} showed that every immersed polygon admits a
+diagonal triangulation. Their polygons allow the boundary to cross
+itself in the plane. De Wet~\cite[Theorem~1]{WetLattice} obtained
+the ordinary bound for finite subsets of the triangular lattice
+connected by unit steps.
+
+\keypar{Contemporary work}
+Several manuscripts from December 2026 propose proofs of
+Theorem~\ref{main:gp}. He~\cite{He} and the Gilbert--Pollak formal
+proof project~\cite{Project} both use the bottleneck ultrametric of the
+regular points. He~\cite[Theorem~1.2]{He} also gives the equilateral
+pairing criterion of Theorem~\ref{main:equality}\textup{(i)} and the
+decomposition of every optimal tree into equilateral tripods at equality.
+Zeng~\cite{Zeng} places a full tree in a disk and rounds the gradients of
+a locally convex piecewise linear function to a triangular lattice.
+
+Bardamov~\cite[Theorem~2.1]{Bardamov} studies points marked on the
+union of all minimum spanning trees of a given set. His argument and
+ours share two steps. A two-sided variation forces the vertices of
+an extremal counterexample onto a triangular lattice. Summing changes
+in barycentric coordinates then gives the sharp constant. In the
+colored disk setting the coordinates belong to abstract vertices, so
+the argument distinguishes vertices even when their planar images
+coincide.
+
+\keypar{Comparison for even sets}
+Let \(\rho\) be the minimum distance between distinct points.
+For even \(n\), the second release of the Gilbert--Pollak formal
+proof project~\cite[inequality~(E)]{Even} gives
+\[
+       4S^2\ge 4B_*^2+\rho^2\ge 3M^2+\rho^2 .
+\]
+Join all pairs at distance at most \(t\) and record how the connected
+components merge as \(t\) increases. The quantity \(B_*\) is the maximum
+of a weighted sum over the resulting tree of mergers~\cite[\S1.2]{Even}.
+Equality throughout holds precisely for \(Z_k\) up to similarity.
+For equality in the first inequality one may also cut the zigzag
+once and translate the remaining portion in a prescribed direction.
+
+Theorem~\ref{main:refinement} implies \(4S^2\ge 3M^2+\rho^2\)
+with the same equality cases, since \(D\ge\ell_{n-1}=\rho\) and
+\(D=\rho\) on \(Z_k\). Neither of the sharper lower bounds dominates
+the other. Indeed, for even \(n\ge4\), \(B_*=hM\) exactly when no
+merger joins just two components~\cite{Even}. Consider six collinear
+points with successive gaps as below. In both examples \(M=16\)
+and \(\rho=2\).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Successive gaps & Components per merger & \(D\) & \(B_*\) \\
+\midrule
+\(2,2,4,4,4\) & \(3,4\)   & \(4\) & \(=hM\) \\
+\(2,3,3,4,4\) & \(2,3,3\) & \(2\) & \(>hM\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row the two gaps of length \(2\) close simultaneously,
+so three components merge at once. The alternating-sum bound is
+strictly stronger in the first example. The optimized bound
+from~\cite{Even} is strictly stronger in the second.
+
+\subsection*{Outline of the proof}
+\pdfbookmark[2]{Outline of the proof}{outline}
+The main difficulty is that a minimum spanning tree can change as the
+regular points move. We must control every tree tied for the minimum.
+
+Our proof makes the region itself part of the extremal problem. A cut may
+produce two copies of a regular point. Giving both copies the same color
+preserves the original connectivity requirement. Once all \(m\) marks
+are boundary vertices and there are \(q\) colors, the \(2q-3\) lengths of
+a full tree and the \(2(m-q)\) coordinates of the unused marks give
+exactly \(2m-3\) parameters. This is the number of edges of a
+triangulation of the disk. The proof turns this count into an equality
+of edge sets and then into equality of lengths.
+
+Sections~\ref{sec:disks}--\ref{sec:height} prove Theorem~\ref{main:gp}.
+For Theorem~\ref{main:refinement}, \app{app:alternating} tracks the
+ordered list of edge lengths through the variation. Once all lengths
+are equal, the alternating sum depends only on their common value
+and the parity of the list. A lattice identity supplies exactly the
+missing term for odd list length. The local rigidity result of
+\app{app:rigidity} leads to the proof of Theorem~\ref{main:equality}
+in \app{app:equality}.

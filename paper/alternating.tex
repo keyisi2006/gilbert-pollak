@@ -1,0 +1,191 @@
+\FloatBarrier
+\section{An alternating-sum refinement}\label{app:alternating}
+
+For a multiset \(L\) of nonnegative lengths, write its entries in
+nonincreasing order \(\ell_1\ge\cdots\ge\ell_n\). Define
+\[
+       D(L)=\sum_{j=1}^n(-1)^{j-1}\ell_j,\qquad
+       F_*(L)=\frac12\sqrt{3M(L)^2+D(L)^2}.
+\]
+Both functions vanish on the empty list. For the length list of a
+color minimum spanning tree put \(D_c=D(L)\) and \(F_{*,c}=F_*(L)\).
+
+\begin{theorem}[Alternating-sum inequality]\label{thm:alternating}
+For every marked flat polygonal disk and every finite nonempty set
+of regular points in the plane, with any coloring,
+\[
+                    4S_c^2\ge 3M_c^2+D_c^2 .
+\]
+In particular, for any minimum spanning tree on a finite planar set \(P\)
+with at least two points, let \(D\) be the alternating sum of its edge
+lengths in nonincreasing order. Then
+\begin{equation}\label{eq:strong}
+                  4S(P)^2\ge 3M(P)^2+D^2 .
+\end{equation}
+\end{theorem}
+
+We repeat the proof of the disk inequality with cost \(F_*\). Three
+points require attention. We need the rules for combining costs, a
+variation that treats all minimizing trees alike, and an improvement
+of the height estimate when the number \(q-1\) of tree edges is odd.
+
+\subsection{Length lists and minimum trees}\label{sec:lists}
+
+For \(t\ge0\), put \(N_L(t)=\#\{j:\ell_j>t\}\). Counting the horizontal
+layers of the ordered list gives
+\begin{equation}\label{eq:layers}
+  M(L)=\int_0^\infty N_L(t)\dd t,\qquad
+  D(L)=\int_0^\infty (N_L(t)\bmod 2)\dd t .
+\end{equation}
+Indeed, at each height the nonzero summands in the alternating sum of
+the column indicators form an initial block, whose alternating sum is
+zero or one according to its parity.
+
+\fig[.76]{layers}{At the dashed level three columns contribute. The
+blue count is \(N_L(t)\). The orange intervals have odd count and
+total length \(D(L)=4\).}
+
+In particular \(0\le D\le M\), so \(F_*(L)\le M(L)\). Appending a zero
+changes nothing. Increasing one entry by \(u>0\) changes \(D\) by
+some \(v\) with \(|v|\le u\), since only a layer of thickness \(u\)
+can change parity. The increase in \(4F_*^2\) is
+\[
+               2(3Mu+Dv)+3u^2+v^2>0 .
+\]
+This proves monotonicity, including insertion of a new entry by first
+appending zero. It also gives continuity. Under multiset union \(M\)
+adds and \(D\) is subadditive by~\eqref{eq:layers}. The Euclidean
+triangle inequality for the vectors \((\sqrt3 M,D)\) yields
+\[
+             F_*(L_1\sqcup L_2)\le F_*(L_1)+F_*(L_2).
+\]
+
+For any threshold \(t\), let \(b(t)\) be the number of components on
+the marks after including all free links and every pair at distance at
+most \(t\). Any connecting mark network has at least \(b(t)-1\) edges
+longer than \(t\). Every minimum tree has exactly that many. Otherwise
+its edges of length at most \(t\), together with the free links, leave
+more than \(b(t)\) components. Some edge of length at most \(t\)
+then joins two of these components. Adding it to the tree of colors
+creates a cycle containing an edge longer than \(t\). The exchange
+would strictly shorten the tree.
+
+Thus \(N_L(t)\) is the same for every minimizing tree at all thresholds,
+so their ordered length lists agree. The ordered list of a minimum
+tree is coordinatewise no larger than that of any connecting mark
+network after zero padding. Monotonicity proves \(F_{*,c}\le F_*(N)\).
+This verifies Lemma~\ref{lem:cost} with the new cost. In particular
+\(F_{*,c}\) is a finite minimum of continuous costs. The composition,
+induction, cutting, compactness and degeneration arguments apply without
+alteration. For a single length \(\ell\), \(F_*(\{\ell\})=\ell\).
+
+\subsection{A common offset for all minimizing trees}\label{sec:offset}
+
+In \sect{sec:balanced} we chose the offset to keep the sum of the
+lengths constant. Here we make the squared cost stationary.
+Let \(L=(\ell_1,\ldots,\ell_r)\) be any nonempty list of positive
+lengths in nonincreasing order. Write \(M=M(L)\), \(D=D(L)\) and
+\(\epsilon=r\bmod 2\). For a constant \(d\), consider
+\[
+                 L(t)=\bigl((1+t)\ell_j-td\bigr)_{j=1}^r .
+\]
+For small \(|t|\) its entries are positive and remain in the same
+order, since the same increasing affine map acts on every entry. Thus
+\[
+ M(L(t))=M+t(M-rd),\qquad D(L(t))=D+t(D-\epsilon d).
+\]
+The linear term in \(4F_*(L(t))^2\) vanishes when
+\(3M(M-rd)+D(D-\epsilon d)=0\). With
+\begin{equation}\label{eq:offset}
+                      d=\delta_*=\frac{3M^2+D^2}{3Mr+D\epsilon}
+\end{equation}
+we obtain
+\begin{equation}\label{eq:list-bound}
+ 4F_*(L(t))^2=4F_*(L)^2+
+     t^2\bigl(3(M-rd)^2+(D-\epsilon d)^2\bigr).
+\end{equation}
+
+At a positive extremum for \(\Delta_*=F_{*,c}-S_p(K)\) take \(L\)
+to be the common ordered list of the color minimum spanning trees,
+so \(r=q-1\). Prescribe \(L_{ij}(\xi)=\lambda(\ell_{ij}-\delta_*)\)
+on the candidate edges. As in Lemma~\ref{lem:comparison}, a tree
+minimizing at \(p(t)\) already minimized at \(p\). List its edges in
+order of their \emph{original} lengths. By~\eqref{eq:proj} their new
+lengths dominate the corresponding entries of \(L(t\lambda)\).
+Monotonicity and~\eqref{eq:list-bound} give
+\[
+           F_{*,c}(p(t))\ge F_*(L(t\lambda))\ge F_{*,c}(p).
+\]
+Only the lower bounds had to stay in order. The comparison holds for
+both signs of \(t\), even if the new lengths change order. Lemma~\ref{lem:immobile}
+and Theorem~\ref{thm:rigid} now apply with \(d=\delta_*\).
+
+\subsection{The lattice identity and the parity correction}
+
+At this extremum \(M_c=rd\) and \(D_c=\epsilon d\). The barycentric
+estimate~\eqref{eq:height} gives \(4|T|^2\ge3r^2d^2\).
+For odd \(r\) we need one more \(d^2\) on the right. We record the
+lattice identity in a form that also keeps track of the tree directions.
+
+\begin{lemma}[The lattice identity]\label{lem:lattice}
+Let \(\zeta=e^{i\pi/3}\) and \(\Lambda=\Z+\Z\zeta\). Suppose each edge
+of a full tree \(T\) develops isometrically onto a segment and its
+leaves develop to points of \(\Lambda\). For any unit direction \(u\)
+of a tree edge,
+\[
+                         |T|u\in\Lambda .
+\]
+More generally, if the leaves lie in \(b+w\Lambda\), \(d=|w|>0\),
+then \(|T|u/w\in\Lambda\) and \((|T|/d)^2\in\Z\).
+\end{lemma}
+\begin{proof}
+Orient the edges arbitrarily and write \(z_e=p_{v'}-p_v\) for the
+developed vector of \(e=vv'\). The angles at junctions are \(120^\circ\),
+so even after reversals all directions differ by multiples of \(60^\circ\).
+For each \(e\) choose the rotation \(R_e\) through such a multiple
+satisfying \(R_e z_e=|z_e|u\). Adding gives
+\begin{equation}\label{eq:lattice}
+            |T|u=\sum_{e=vv'}R_e(p_{v'}-p_v).
+\end{equation}
+
+\fig[.84]{rotated-edges}{Rotating the five edges into the direction
+\(u\) and placing them end to end gives a single vector of length \(|T|\).}
+
+Collect terms at a junction \(v\), orienting the incident edges
+outwards. This is legitimate since reversing an edge negates both
+\(z_e\) and \(R_e\). The coefficient of \(p_v\) is \(-(R_1+R_2+R_3)\),
+the zero map, as the three rotations differ by \(120^\circ\).
+Only the leaf terms remain, giving Maxwell's identity (cf.~\cite[p.~4]{ITmaxwell})
+\[
+                    |T|u=\sum_{i\text{ a leaf}} R_i p_i ,
+\]
+where \(R_i\) rotates the edge entering \(i\) to the direction \(u\).
+Each \(R_i\) preserves \(\Lambda\), since \(\zeta^2=\zeta-1\). Hence
+\(|T|u\in\Lambda\).
+
+For leaves in \(b+w\Lambda\) apply the identity after the similarity
+\(z\mapsto(z-b)/w\). The length becomes \(|T|/d\) and the direction
+becomes \(du/w\). Finally \(|m+n\zeta|^2=m^2+mn+n^2\) for
+\(m,n\in\Z\).
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:alternating}]
+Choose a developed triangulation vertex \(b\) and an oriented edge
+vector \(w\) of the triangulation. Passing across a common side rotates
+edge directions by multiples of \(60^\circ\), so every developed
+vertex lies in \(b+w\Lambda\). By Lemma~\ref{lem:lattice},
+\(N=(|T|/d)^2\in\Z\). We have \(4N\ge3r^2\). For odd \(r\),
+\(3r^2\equiv3\pmod4\), so the next multiple of four is \(3r^2+1\).
+For both parities,
+\[
+         4|T|^2\ge(3r^2+\epsilon^2)d^2=3M_c^2+D_c^2 .
+\]
+This contradicts \(\Delta_*>0\) and closes the same induction for
+\(F_*\). The convex-hull projection of \sect{sec:hull} preserves all
+mark distances. In the collinear case use \(F_{*,c}\le M_c=S_c\).
+Giving the points distinct colors now yields~\eqref{eq:strong},
+which is Theorem~\ref{main:refinement}.
+\end{proof}
+
+For even \(|P|\), pairing all but the last term of \(D\) gives
+\(D\ge\ell_{|P|-1}\), at least the minimum separation in \(P\).

@@ -1,0 +1,538 @@
+def Check.Point : Type 0 := EuclideanSpace Real (Fin (OfNat.ofNat 2))
+
+def Check.edgeLength :
+  forall {V : Type 0}, (V → Check.Point) → Sym2 V → Real :=
+  fun {V : Type 0} (p : V → Check.Point) =>
+  DFunLike.coe Sym2.lift (Subtype.mk (fun (i j : V) => Dist.dist (p i) (p j)) _)
+
+def Check.length :
+  forall {V : Type 0} [inst._@.Standalone.210037673._hygCtx._hyg.3 : Fintype V],
+  (V → Check.Point) → SimpleGraph V → Real :=
+  fun {V : Type 0} [inst._@.Standalone.210037673._hygCtx._hyg.3 : Fintype V] (p : V → Check.Point)
+    (G : SimpleGraph V) =>
+  Finset.sum (SimpleGraph.edgeFinset G) (fun (e : Sym2 V) => Check.edgeLength p e)
+
+def Check.M (P : Finset Check.Point) : Real :=
+  iInf
+    (fun (T :
+        Subtype
+          (fun (T : SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))) => SimpleGraph.IsTree T)) =>
+    Check.length Subtype.val (Subtype.val T))
+
+def Check.S (P : Finset Check.Point) : Real :=
+  iInf (fun (Q : Subtype (fun (Q : Finset Check.Point) => LE.le P Q)) => Check.M (Subtype.val Q))
+
+def Check.side :
+  forall {P : Finset Check.Point} (G : SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))),
+  Subtype
+      (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+      Membership.mem (SimpleGraph.edgeFinset G) x) →
+  Real :=
+  fun {P : Finset Check.Point} (G : SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x)))
+    (e :
+      Subtype
+        (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+        Membership.mem (SimpleGraph.edgeFinset G) x)) =>
+  Check.edgeLength Subtype.val (Subtype.val e)
+
+def Check.alt :
+  forall {n : Nat}, (Fin n → Real) → Real :=
+  fun {n : Nat} (x : Fin n → Real) =>
+  Finset.sum Finset.univ
+    (fun (i : Fin n) =>
+    HMul.hMul
+      (ite (Eq (HMod.hMod (Fin.val i) (OfNat.ofNat 2)) (OfNat.ofNat 0)) (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 1)))
+      (x i))
+
+def Check.planeSteinerRatio :
+  Real :=
+  iInf
+    (fun (P : Subtype (fun (P : Finset Check.Point) => LE.le (OfNat.ofNat 2) (Finset.card P))) =>
+    HDiv.hDiv (Check.S (Subtype.val P)) (Check.M (Subtype.val P)))
+
+def Check.GilbertPollak :
+  Prop :=
+  And
+    (forall (P : Finset Check.Point),
+    LE.le (OfNat.ofNat 2) (Finset.card P) → LE.le
+      (HMul.hMul (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2)) (Check.M P)) (Check.S P))
+    (Eq Check.planeSteinerRatio (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2)))
+
+def Check.Correction :
+  Prop :=
+  forall (P : Finset Check.Point) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 2) (Finset.card P))
+    (G : SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))),
+  SimpleGraph.IsTree G → Eq (Check.length Subtype.val G) (Check.M P) → (forall (n : Nat)
+    (f :
+      Equiv (Fin n)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))),
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → LE.le
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+      (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2)))
+    (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2))))
+
+def Check.EvenCorrection :
+  Prop :=
+  forall (P : Finset Check.Point) (a._@._internal._hyg.0 : LE.le (OfNat.ofNat 2) (Finset.card P))
+    (a._@._internal._hyg.0 : Even (Finset.card P)) (d : Real),
+  LE.le (OfNat.ofNat 0) d → (forall (x : Check.Point) (a._@._internal._hyg.0 : Membership.mem P x) (y : Check.Point),
+    Membership.mem P y → Ne x y → LE.le d (Dist.dist x y)) →
+  LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2))) (HPow.hPow d (OfNat.ofNat 2)))
+    (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+
+def GP.edgePairs :
+  forall {V K : Type 0}, (K → V) → (K → V) → (K → V) → Sum K K → Sym2 V :=
+  fun {V K : Type 0} (a b c : K → V) =>
+  Sum.elim (fun (i : K) => Sym2.mk (a i) (b i)) (fun (i : K) => Sym2.mk (a i) (c i))
+
+def GP.Paired :
+  forall {V : Type 0}, (V → EuclideanSpace Real (Fin (OfNat.ofNat 2))) → SimpleGraph V → Prop :=
+  fun {V : Type 0} (p : V → EuclideanSpace Real (Fin (OfNat.ofNat 2))) (G : SimpleGraph V) =>
+  Exists
+    (fun (n : Nat) =>
+    Exists
+      (fun (a : Fin n → V) =>
+      Exists
+        (fun (b : Fin n → V) =>
+        Exists
+          (fun (c : Fin n → V) =>
+          And (Function.Injective (GP.edgePairs a b c))
+            (And (Eq (Set.range (GP.edgePairs a b c)) (SimpleGraph.edgeSet G))
+              (forall (i : Fin n),
+              And (LT.lt (OfNat.ofNat 0) (Dist.dist (p (a i)) (p (b i))))
+                (And (Eq (Dist.dist (p (a i)) (p (b i))) (Dist.dist (p (a i)) (p (c i))))
+                  (Eq (Dist.dist (p (a i)) (p (b i))) (Dist.dist (p (b i)) (p (c i)))))))))))
+
+def GP.HasPairedMST (P : Finset (EuclideanSpace Real (Fin (OfNat.ofNat 2)))) : Prop :=
+  Exists
+    (fun (G : SimpleGraph (Subtype (fun (x : EuclideanSpace Real (Fin (OfNat.ofNat 2))) => Membership.mem P x))) =>
+    And (SimpleGraph.IsTree G) (And (Eq (Check.length Subtype.val G) (Check.M P)) (GP.Paired Subtype.val G)))
+
+def GP.h : Real := HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2)
+
+def GP.Chroma.Enclose.point (x y : Real) : Check.Point :=
+  WithLp.toLp (OfNat.ofNat 2) (fun (i : Fin (OfNat.ofNat 2)) => ite (Eq i (OfNat.ofNat 0)) x y)
+
+def GP.Chroma.Equality.Strip.sites (k : Nat) : GP.Chroma.Equality.Strip.Site k → Check.Point :=
+  Sum.elim (fun (i : GP.Chroma.Equality.Strip.Col k) => GP.Chroma.Enclose.point (Nat.cast (Fin.val i)) (OfNat.ofNat 0))
+    (fun (i : GP.Chroma.Equality.Strip.Col k) =>
+    GP.Chroma.Enclose.point (HAdd.hAdd (Nat.cast (Fin.val i)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) GP.h)
+
+def GP.Chroma.Equality.Zigzag :
+  forall {J : Type 0}, (J → Check.Point) → Prop :=
+  fun {J : Type 0} (P : J → Check.Point) =>
+  Exists
+    (fun (k : Nat) =>
+    Exists
+      (fun (d : Real) =>
+      Exists
+        (fun (f : Check.Point → Check.Point) =>
+        And (LT.lt (OfNat.ofNat 0) d)
+          (And
+            (forall (x y : Check.Point),
+            Eq (Norm.norm (HSub.hSub (f x) (f y))) (HMul.hMul d (Norm.norm (HSub.hSub x y))))
+            (Eq (Set.range P) (Set.range (Function.comp f (GP.Chroma.Equality.Strip.sites k))))))))
+
+def Check.EqualityCases :
+  Prop :=
+  forall (P : Finset Check.Point),
+  LE.le (OfNat.ofNat 2) (Finset.card P) → And
+    (Iff (Eq (Check.S P) (HMul.hMul (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2)) (Check.M P)))
+      (GP.HasPairedMST P))
+    (And
+      (Eq (Check.S P) (HMul.hMul (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2)) (Check.M P)) → Odd
+        (Finset.card P))
+      (forall (G : SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x)))
+        (a._@._internal._hyg.0 : SimpleGraph.IsTree G)
+        (a._@._internal._hyg.0 : Eq (Check.length Subtype.val G) (Check.M P)) (n : Nat)
+        (f :
+          Equiv (Fin n)
+            (Subtype
+              (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+              Membership.mem (SimpleGraph.edgeFinset G) x))),
+      Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Iff
+        (Eq (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+          (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+            (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2))))
+        (ite (Even (Finset.card P)) (GP.Chroma.Equality.Zigzag Subtype.val) (GP.HasPairedMST P))))
+
+theorem Check.theoremA : Check.GilbertPollak := _
+
+theorem Check.theoremB : Check.Correction := _
+
+theorem Check.theoremC : Check.EqualityCases := _
+
+theorem GP.mstLength_min :
+  forall {P : Finset GP.Plane},
+  Finset.Nonempty P → IsLeast
+    (Set.ofPred
+      (fun (l : Real) =>
+      Exists
+        (fun (G : SimpleGraph (Subtype (fun (x : GP.Plane) => Membership.mem P x))) =>
+        And (SimpleGraph.IsTree G) (Eq (Check.length Subtype.val G) l)))) (Check.M P) :=
+  _
+
+theorem GP.steinerLength_min :
+  forall {P : Finset GP.Plane},
+  Finset.Nonempty P → Exists
+    (fun (Q : Finset GP.Plane) =>
+    And (LE.le P Q)
+      (Exists
+        (fun (G : SimpleGraph (Subtype (fun (x : GP.Plane) => Membership.mem Q x))) =>
+        And (SimpleGraph.IsTree G) (Eq (Check.length Subtype.val G) (Check.S P))))) :=
+  _
+
+theorem GP.Chroma.marked_quadratic :
+  forall {I V C : Type 0} [inst._@.Standalone.2583398752._hygCtx._hyg.5 : Fintype I]
+    [inst._@.Standalone.2583398752._hygCtx._hyg.8 : Fintype V]
+    [inst._@.Standalone.2583398752._hygCtx._hyg.11 : Fintype C] {D : GP.Poly I} {p : I → GP.Plane}
+    {f : V → GP.Poly.X D} {c : V → C},
+  GP.Poly.ColoredRegion D p f c → (forall (W : GP.Chroma.TreeList c)
+    (w : GP.Chroma.IsMST c (GP.Marked.dist (GP.Chroma.marked D p f)) W) {n : Nat}
+    (e : Equiv (Fin n) (GP.Chroma.indices C)),
+  Antitone (Function.comp (GP.Net.wt (Subtype.val W) (GP.Marked.dist (GP.Chroma.marked D p f))) (DFunLike.coe e)) →
+  LE.le
+    (HAdd.hAdd
+      (HMul.hMul (OfNat.ofNat 3)
+        (HPow.hPow
+          (Finset.sum Finset.univ
+            (fun (i : GP.Chroma.indices C) => GP.Net.wt (Subtype.val W) (GP.Marked.dist (GP.Chroma.marked D p f)) i))
+          (OfNat.ofNat 2)))
+      (HPow.hPow
+        (Check.alt
+          (Function.comp (GP.Net.wt (Subtype.val W) (GP.Marked.dist (GP.Chroma.marked D p f))) (DFunLike.coe e)))
+        (OfNat.ofNat 2)))
+    (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (GP.Chroma.steiner (GP.Chroma.marked D p f) c) (OfNat.ofNat 2)))) :=
+  _
+
+theorem GP.Chroma.plane_quadratic :
+  forall {I C : Type 0} [inst._@.Standalone.335710940._hygCtx._hyg.6 : Fintype I]
+    [inst._@.Standalone.335710940._hygCtx._hyg.9 : Fintype C] {p : I → GP.Plane},
+  Function.Injective p → (forall {c : I → C},
+  C → Function.Surjective c → (forall (W : GP.Chroma.TreeList c)
+    (a._@._internal._hyg.0 : GP.Chroma.IsMST c (GP.Marked.dist (GP.planar p)) W) {n : Nat}
+    (e : Equiv (Fin n) (GP.Chroma.indices C)),
+  Antitone (Function.comp (GP.Net.wt (Subtype.val W) (GP.Marked.dist (GP.planar p))) (DFunLike.coe e)) → LE.le
+    (HAdd.hAdd
+      (HMul.hMul (OfNat.ofNat 3)
+        (HPow.hPow
+          (Finset.sum Finset.univ
+            (fun (i : GP.Chroma.indices C) => GP.Net.wt (Subtype.val W) (GP.Marked.dist (GP.planar p)) i))
+          (OfNat.ofNat 2)))
+      (HPow.hPow (Check.alt (Function.comp (GP.Net.wt (Subtype.val W) (GP.Marked.dist (GP.planar p))) (DFunLike.coe e)))
+        (OfNat.ofNat 2)))
+    (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (GP.Chroma.steiner (GP.planar p) c) (OfNat.ofNat 2))))) :=
+  _
+
+theorem Check.direct_quadratic : Check.Correction := _
+
+theorem Check.even_gap : Check.EvenCorrection := _
+
+theorem Check.ratio_bound :
+  forall {P : Finset Check.Point},
+  LE.le (OfNat.ofNat 2) (Finset.card P) → LE.le (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2))
+    (HDiv.hDiv (Check.S P) (Check.M P)) :=
+  _
+
+theorem Check.gilbert_pollak : Eq Check.planeSteinerRatio (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2)) := _
+
+theorem Check.positive_quadratic : Check.Correction := _
+
+theorem Check.positive_ratio_bound :
+  forall {P : Finset Check.Point},
+  LE.le (OfNat.ofNat 2) (Finset.card P) → LE.le (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2))
+    (HDiv.hDiv (Check.S P) (Check.M P)) :=
+  _
+
+theorem GP.Chroma.Equality.LocalMax.equilateral :
+  forall {I J : Type 0} [inst._@.Standalone.3880824452._hygCtx._hyg.4 : Fintype I]
+    [inst._@.Standalone.3880824452._hygCtx._hyg.7 : Fintype J] {D : GP.Poly I} {p : I → GP.Plane}
+    {c : Subtype (fun (x : I) => Membership.mem (GP.Poly.V D) x) → J}
+    {k : J → Subtype (fun (x : I) => Membership.mem (GP.Poly.V D) x)} {o : J} {A : GP.Network (GP.Chroma.space D p k)}
+    {g : GP.Chroma.Best A} {refined : Bool} {a : Real},
+  GP.Chroma.Equality.LocalMax _ o c refined a → Exists
+    (fun (L : GP.Poly I) =>
+    And (LE.le L D)
+      (And (GP.Poly.Disk L)
+        (And (forall (i : J), Membership.mem (GP.Poly.V L) (Subtype.val (k i)))
+          (Exists
+            (fun (d : Real) =>
+            And (GT.gt d (OfNat.ofNat 0))
+              (And (GP.Poly.Regular L p d)
+                (And (LE.le (GP.Poly.E L) (GP.Chroma.candidates D p c))
+                  (Exists
+                    (fun (W : GP.Chroma.TreeList c) =>
+                    And (GP.Chroma.IsMST c (GP.Marked.dist (GP.Poly.obj D p)) W)
+                      (forall (e : GP.Chroma.indices J),
+                      And (Membership.mem (GP.Poly.E L) (GP.Chroma.Equality.pair W e))
+                        (Eq (GP.Net.wt (Subtype.val W) (GP.Marked.dist (GP.Poly.obj D p)) e) d))))))))))) :=
+  _
+
+theorem Check.odd_equality :
+  forall {P : Finset Check.Point} {G : SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  LE.le (OfNat.ofNat 3) (Finset.card P) → Odd (Finset.card P) → SimpleGraph.IsTree G → Eq
+      (Check.length Subtype.val G) (Check.M P) →
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Iff
+    (Eq (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+        (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2))))
+    (Eq (Check.S P) (HMul.hMul (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2)) (Check.M P))) :=
+  _
+
+theorem Check.ordinary_equality_iff_paired :
+  forall {P : Finset Check.Point},
+  LE.le (OfNat.ofNat 2) (Finset.card P) → Iff
+    (Eq (Check.S P) (HMul.hMul (HDiv.hDiv (Real.sqrt (OfNat.ofNat 3)) (OfNat.ofNat 2)) (Check.M P)))
+    (GP.HasPairedMST P) :=
+  _
+
+theorem Check.odd_equality_iff_paired :
+  forall {P : Finset Check.Point} {G : SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  LE.le (OfNat.ofNat 3) (Finset.card P) → Odd (Finset.card P) → SimpleGraph.IsTree G → Eq
+      (Check.length Subtype.val G) (Check.M P) →
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Iff
+    (Eq (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+        (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2)))) (GP.HasPairedMST P) :=
+  _
+
+theorem Check.positive_equality :
+  forall {P : Finset Check.Point} {G : SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  LE.le (OfNat.ofNat 3) (Finset.card P) → SimpleGraph.IsTree G → Eq (Check.length Subtype.val G) (Check.M P) →
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Eq
+      (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+        (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2))) →
+  LT.lt (OfNat.ofNat 0) (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) → And (Even (Finset.card P))
+    (And (GP.Chroma.Equality.Grid Subtype.val (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))))
+      (And
+        (forall (i :
+            Subtype
+              (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+              Membership.mem (SimpleGraph.edgeFinset G) x)),
+        Eq (Check.side G i) (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))))
+        (forall (T : GP.Network (GP.sites P)),
+        GP.Network.Reduced T → Eq (GP.Network.length T) (Check.S P) → (forall (i :
+            Subtype (fun (x : Check.Point) => Membership.mem P x)),
+        Eq (GP.Net.deg (GP.Network.N T) (GP.Network.m T i)) (OfNat.ofNat 1))))) :=
+  _
+
+theorem Check.even_equality :
+  forall {P : Finset Check.Point},
+  LE.le (OfNat.ofNat 4) (Finset.card P) → Even (Finset.card P) → (forall {G :
+      SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} (tree : SimpleGraph.IsTree G)
+    (minimizes : Eq (Check.length Subtype.val G) (Check.M P)) {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Eq
+      (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+        (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2))) →
+  (let d : Real := Check.alt (Function.comp (Check.side G) (DFunLike.coe f));
+  And (LT.lt (OfNat.ofNat 0) d)
+    (And (GP.Chroma.Equality.Grid Subtype.val d)
+      (And
+        (forall (i :
+            Subtype
+              (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+              Membership.mem (SimpleGraph.edgeFinset G) x)),
+        Eq (Check.side G i) d)
+        (And (GP.Chroma.Equality.FractionalTree Subtype.val d (Check.S P))
+          (forall (T : GP.Network (GP.sites P)),
+          GP.Network.Reduced T → Eq (GP.Network.length T) (Check.S P) → (forall (i :
+              Subtype (fun (x : Check.Point) => Membership.mem P x)),
+          Eq (GP.Net.deg (GP.Network.N T) (GP.Network.m T i)) (OfNat.ofNat 1)))))))) :=
+  _
+
+theorem Check.short_quantized_edges :
+  forall {P : Finset Check.Point},
+  LE.le (OfNat.ofNat 4) (Finset.card P) → Even (Finset.card P) → (forall {G :
+      SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} (tree : SimpleGraph.IsTree G)
+    (minimizes : Eq (Check.length Subtype.val G) (Check.M P)) {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Eq
+      (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+        (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2))) →
+  Exists
+    (fun (T : GP.Network (GP.sites P)) =>
+    And (Eq (GP.Network.length T) (Check.S P))
+      (And (GP.Network.Reduced T)
+        (And
+          (forall (i : Subtype (fun (x : Check.Point) => Membership.mem P x)),
+          Eq (GP.Net.deg (GP.Network.N T) (GP.Network.m T i)) (OfNat.ofNat 1))
+          (forall (e : GP.Network.E T),
+          And
+            (LT.lt
+              (HMul.hMul (Nat.cast (HSub.hSub (Finset.card P) (OfNat.ofNat 1)))
+                (GP.Net.wt (GP.Network.N T) (GP.Network.dist T) e)) (Check.S P))
+            (Exists
+              (fun (j : Int) =>
+              Eq (HMul.hMul (GP.Net.wt (GP.Network.N T) (GP.Network.dist T) e) (Check.S P))
+                (HMul.hMul (Int.cast j)
+                  (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2)))))))))) :=
+  _
+
+theorem Check.even_frame :
+  forall {P : Finset Check.Point},
+  LE.le (OfNat.ofNat 4) (Finset.card P) → Even (Finset.card P) → (forall {G :
+      SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} (tree : SimpleGraph.IsTree G)
+    (minimizes : Eq (Check.length Subtype.val G) (Check.M P)) {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Eq
+      (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+        (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2))) →
+  GP.Chroma.Equality.Frame Subtype.val (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (Check.S P)) :=
+  _
+
+theorem GP.Chroma.Equality.Strip.sharp (k : Nat) :
+  And (Function.Injective (GP.Chroma.Equality.Strip.sites k))
+    (And (Eq (Fintype.card (GP.Chroma.Equality.Strip.Site k)) (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd k (OfNat.ofNat 1))))
+      (And (GP.Net.IsTree (GP.Chroma.Equality.Strip.chain k))
+        (And
+          (GP.Net.Minimum (GP.Chroma.Equality.Strip.chain k)
+            (GP.Marked.dist (GP.planar (GP.Chroma.Equality.Strip.sites k))))
+          (And
+            (Eq
+              (GP.Net.cost (GP.Chroma.Equality.Strip.chain k)
+                (GP.Marked.dist (GP.planar (GP.Chroma.Equality.Strip.sites k))))
+              (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast k)) (OfNat.ofNat 1)))
+            (And
+              (Eq
+                (GP.Spectrum.sortedAlt
+                  (GP.Net.wt (GP.Chroma.Equality.Strip.chain k)
+                    (GP.Marked.dist (GP.planar (GP.Chroma.Equality.Strip.sites k))))) (OfNat.ofNat 1))
+              (Eq
+                (HMul.hMul (OfNat.ofNat 4)
+                  (HPow.hPow (GP.Marked.S (GP.planar (GP.Chroma.Equality.Strip.sites k))) (OfNat.ofNat 2)))
+                (HAdd.hAdd
+                  (HMul.hMul (OfNat.ofNat 3)
+                    (HPow.hPow (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Nat.cast k)) (OfNat.ofNat 1)) (OfNat.ofNat 2)))
+                  (OfNat.ofNat 1)))))))) :=
+  _
+
+theorem Check.two_zigzag :
+  forall {P : Finset Check.Point}, Eq (Finset.card P) (OfNat.ofNat 2) → GP.Chroma.Equality.Zigzag Subtype.val :=
+  _
+
+theorem Check.even_zigzag :
+  forall {P : Finset Check.Point},
+  LE.le (OfNat.ofNat 4) (Finset.card P) → Even (Finset.card P) → (forall {G :
+      SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} (tree : SimpleGraph.IsTree G)
+    (minimizes : Eq (Check.length Subtype.val G) (Check.M P)) {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Eq
+      (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+        (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2))) →
+  GP.Chroma.Equality.Zigzag Subtype.val) :=
+  _
+
+theorem Check.zigzag_equality :
+  forall {P : Finset Check.Point},
+  LE.le (OfNat.ofNat 2) (Finset.card P) → Even (Finset.card P) → (forall {G :
+      SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} (tree : SimpleGraph.IsTree G)
+    (minimizes : Eq (Check.length Subtype.val G) (Check.M P)) {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → GP.Chroma.Equality.Zigzag Subtype.val → Eq
+    (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+      (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2)))) :=
+  _
+
+theorem Check.even_equality_iff_zigzag :
+  forall {P : Finset Check.Point},
+  LE.le (OfNat.ofNat 2) (Finset.card P) → Even (Finset.card P) → (forall {G :
+      SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} (tree : SimpleGraph.IsTree G)
+    (minimizes : Eq (Check.length Subtype.val G) (Check.M P)) {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Iff
+    (Eq (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+        (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2))))
+    (GP.Chroma.Equality.Zigzag Subtype.val)) :=
+  _
+
+theorem Check.quadratic_equality_iff_shape :
+  forall {P : Finset Check.Point} {G : SimpleGraph (Subtype (fun (x : Check.Point) => Membership.mem P x))} {k : Nat}
+    {f :
+      Equiv (Fin k)
+        (Subtype
+          (fun (x : Sym2 (Subtype (fun (x : Check.Point) => Membership.mem P x))) =>
+          Membership.mem (SimpleGraph.edgeFinset G) x))},
+  LE.le (OfNat.ofNat 2) (Finset.card P) → SimpleGraph.IsTree G → Eq (Check.length Subtype.val G) (Check.M P) →
+  Antitone (Function.comp (Check.side G) (DFunLike.coe f)) → Iff
+    (Eq (HMul.hMul (OfNat.ofNat 4) (HPow.hPow (Check.S P) (OfNat.ofNat 2)))
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 3) (HPow.hPow (Check.M P) (OfNat.ofNat 2)))
+        (HPow.hPow (Check.alt (Function.comp (Check.side G) (DFunLike.coe f))) (OfNat.ofNat 2))))
+    (ite (Even (Finset.card P)) (GP.Chroma.Equality.Zigzag Subtype.val) (GP.HasPairedMST P)) :=
+  _
+
+theorem GP.Chroma.Equality.Ordinary.Sharp.strict_mass :
+  forall {I J : Type 0} [inst._@.Standalone.1302951665._hygCtx._hyg.4 : Fintype I]
+    [inst._@.Standalone.1302951665._hygCtx._hyg.7 : Fintype J] {D : GP.Poly I} {p : I → GP.Plane}
+    {k : J → Subtype (fun (x : I) => Membership.mem (GP.Poly.V D) x)} {A : GP.Network (GP.Chroma.space D p k)}
+    {v : GP.Network.V A} {w b : Complex} {i : GP.Network.E A} {S : Finset (GP.Network.E A)} {d : Real},
+  GP.Chroma.Equality.Ordinary.Sharp A w b d → Not (Membership.mem (Set.range (GP.Network.m A)) v) →
+  GP.Chroma.Equality.BranchAt A v i S → And (LT.lt (OfNat.ofNat 0) (GP.Chroma.Equality.mass A S))
+    (LT.lt (GP.Chroma.Equality.mass A S) (OfNat.ofNat 1)) :=
+  _
+
+theorem GP.Chroma.Equality.Hex.Layout.strict_bounds :
+  forall {I J : Type 0} [inst._@.Standalone.1456471191._hygCtx._hyg.12 : Fintype I]
+    [inst._@.Standalone.1456471191._hygCtx._hyg.15 : Fintype J] {D : GP.Poly I} {p : I → GP.Plane}
+    {k : J → Subtype (fun (x : I) => Membership.mem (GP.Poly.V D) x)} {A : GP.Network (GP.Chroma.space D p k)}
+    {v : GP.Network.V A} {w b : Complex} {i : GP.Network.E A} {S : Finset (GP.Network.E A)},
+  GP.Chroma.Equality.Hex.Layout A w b → Not (Membership.mem (Set.range (GP.Network.m A)) v) →
+  GP.Chroma.Equality.BranchAt A v i S → And (LT.lt (OfNat.ofNat 0) (GP.Chroma.Equality.mass A S))
+    (LT.lt (GP.Chroma.Equality.mass A S) (OfNat.ofNat 1)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 35033 declarations with no errors

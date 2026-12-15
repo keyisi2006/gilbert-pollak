@@ -1,0 +1,40 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{203B55}
+\definecolor{teal}{HTML}{00776F}
+\definecolor{mist}{HTML}{DFEEF6}
+\definecolor{grayedge}{HTML}{8594A1}
+\definecolor{orange}{HTML}{BC520E}
+\definecolor{blue}{HTML}{3275A7}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position .58 with {\arrow{Stealth[length=4.2pt,width=4pt]}}}},
+  side/.style={draw=ink,line width=.8pt},
+  paid/.style={draw=teal,line width=1.8pt},
+  tree/.style={draw=orange,line width=1.22pt},
+  dot/.style={circle,inner sep=0pt,minimum size=5.15pt,draw=white,line width=.45pt,fill=ink},
+  every label/.style={inner sep=2pt,text=ink}]
+\begin{scope}[scale=3.66]
+\pgfmathsetmacro{\h}{sqrt(3)/2}
+\foreach \j in {0,1,2}{
+  \fill[mist] (\j,0)--({\j+.5},\h)--({\j+1},0)--cycle;
+  \fill[teal!8] ({\j+.5},\h)--({\j+1.5},\h)--({\j+1},0)--cycle;
+  \draw[side] (\j,0)--({\j+.5},\h)--({\j+1.5},\h)--({\j+1},0)--cycle;
+  \draw[paid] ({\j+.5},\h)--({\j+1},0);
+}
+\foreach \j in {1,...,6}{
+  \pgfmathsetmacro{\a}{\j-7*mod(\j,2)}
+  \coordinate(q\j) at ({\j*.5-\a/148},{\h*(mod(\j,2)+14*\a/148)});
+}
+\draw[tree,line width=1.5pt] (q1)--(q2)--(q3)--(q4)--(q5)--(q6);
+\foreach \j in {1,...,6}{\node[dot,fill=orange]at(q\j){};}
+\foreach \j/\a/\b in {0/{C}/{B},1/{A=C+v}/{B+v},2/{C+2v}/{B+2v},3/{C+3v}/{B+3v}}{
+   \node[dot,label=below:$\a$] at (\j,0) {};
+   \node[dot,label=above:$\b$] at ({\j+.5},\h) {};
+}
+\draw[blue,line width=1pt,-{Stealth[length=5pt]}] (1,-.264)--(2,-.264)node[midway,fill=white,inner sep=1.4pt] {$v$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

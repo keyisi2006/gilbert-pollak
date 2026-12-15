@@ -1,0 +1,235 @@
+\FloatBarrier
+\section{Full trees and cuts of the disk}\label{sec:trees}
+
+In this section \(T\) is an embedded full tree as in
+Lemma~\ref{lem:full}, with \(q\ge3\) leaves. Let \(W\subset X\) be the
+union of its closed edges. We will find straight segments between marks
+that avoid \(W\) except possibly at their endpoints.
+
+\subsection{A path along the two banks of a tree}
+
+\begin{definition}[Cutting along the tree]\label{def:faces}
+Cut the disk along \(W\), keeping the two banks of each open tree edge
+separate. At a junction there are three copies of the vertex, one for
+each closed \(120^\circ\) sector. The two banks bounding a sector meet
+at the corresponding copy. At an interior leaf the banks meet at the
+tip of a slit. At a boundary leaf they end at different copies of the
+leaf. Denote the resulting space by \(\Om_T\) and its components by the
+\emph{complementary faces}. In \(\Om_T^+\) identify the two copies of
+each boundary leaf. Distances in either space are measured by path
+length within each component.
+\end{definition}
+
+Every copy of a mark is marked in the cut space. We give the precise
+construction by gluing closed polygons in \app{app:cuts}.
+
+\fig[.88]{contour-walk}{The tree on the left has two junctions \(s,t\).
+The arrows on the right trace the two banks of every edge, turning within
+one sector at each junction and changing banks at a leaf.}
+
+\begin{lemma}[The contour walk]\label{lem:walk}
+All marked points of \(\Om_T^+\) belong to one component.
+\end{lemma}
+\begin{proof}
+Start at a leaf and follow one bank of its incident edge. At each junction
+continue on the next bank in the same sector. At a leaf return on the
+other bank. In \figref{contour-walk} the successive vertices are
+\[
+                  a,s,b,s,t,c,t,d,t,s,a .
+\]
+The walk traverses each bank exactly once. This holds for a single
+edge. Adding a pendant edge to a tree simply inserts a trip out on
+one bank and back on the other at the corresponding turn of the walk.
+
+A mark outside \(W\) can be joined to \(W\) by a polygonal path stopped
+at its first contact. The lifted path ends on a bank or a copy of a tree
+vertex visited by the walk. This connects every mark to the walk.
+\end{proof}
+
+\subsection{Vacant segments}
+
+\begin{definition}[Vacancy]\label{def:vacant}
+A straight segment \(xy\) between distinct marks is \emph{vacant} if
+\[
+                      \opseg{x}{y}\cap(V\cup W)=\varnothing.
+\]
+A vacant segment between two triangulation vertices is a \emph{vacant
+chord}. This definition allows either endpoint to be a leaf.
+\end{definition}
+
+\begin{lemma}[Shortest paths in the cut spaces]\label{lem:runs}
+Two points in the same component of \(\Om_T\) or \(\Om_T^+\) admit a
+shortest path. If both endpoints are marked, split such a path at every
+marked point it visits. Each positive-length piece projects to a vacant
+segment of the same length in \(\Om\).
+\end{lemma}
+
+\fig[.75]{local-path}{A shortest path cannot turn at a junction inside
+a \(120^\circ\) sector. A straight path through a boundary point \(x\)
+of a half-disk must follow its diameter. These are the two local tests
+in Lemma~\ref{lem:runs}.}
+
+The proof in \app{app:cuts} uses the convexity of every unmarked local
+sector. We can now turn paths in \(\Om_T^+\) into paths on the marks
+of the original disk.
+
+\begin{lemma}[Connectivity by vacant segments]\label{lem:bridge}
+The graph on \(V\) joining two marks whenever they form a vacant
+segment is connected.
+\end{lemma}
+\begin{proof}
+Given any two marks, Lemmas~\ref{lem:walk} and~\ref{lem:runs} give
+a shortest path between them in \(\Om_T^+\). List the marks visited
+in order as \(v_0,\ldots,v_k\). By Lemma~\ref{lem:runs} each consecutive
+pair \(v_{j-1},v_j\) forms a vacant segment. The list is therefore a
+path in the graph.
+\end{proof}
+
+\subsection{Two cuts along a straight segment}
+
+We now cut the original disk along a single segment. The two operations
+below depend only on the geometry of the disk. Their proofs, including
+the removal of temporary subdivision vertices, are in \app{app:cuts}.
+
+\begin{lemma}[A slit ending in the interior]\label{lem:slit}
+Let \(a\in I\), let \(z\) be an interior point, and let \(az\) be a
+straight segment with vertex-free open segment in the interior of \(X\).
+Cutting along \(az\) gives a flat polygonal disk \(\Om'\) with a
+surjective gluing map \(\pi:X'\to X\). The point \(a\) has two copies
+\(a_1,a_2\), the tip \(z\) has one, and points off the slit have one.
+One can triangulate \(\Om'\) so that
+\[
+ I'=\pi^{-1}(I\cup\{z\}),\qquad p'=p\circ\pi,\qquad
+ \rho(\pi x,\pi y)\le\rho'(x,y).
+\]
+\end{lemma}
+
+\fig[.97]{cutface}{The slit \(az\) crosses an old edge at \(x\).
+The middle drawing separates the banks for clarity. Retriangulation
+removes \(x_1,x_2\) and keeps \(a_1,a_2\), whose developed positions
+coincide.}
+
+\begin{lemma}[Cutting an interior chord]\label{lem:cut}
+An interior chord \(ab\) separates \(\Om\) into two flat polygonal disks
+\(L,H\). Each side has \(ab\) as a single boundary edge. Its vertices
+are exactly the original vertices on that side, including \(a,b\). In
+particular,
+\[
+ |I_L|,|I_H|<|I|,\qquad
+ \rho_L=\rho|_{L\times L},\qquad \rho_H=\rho|_{H\times H}.
+\]
+Gluing the two triangulations along \(ab\) produces a triangulation
+containing the prescribed chord.
+\end{lemma}
+
+\fig[.72]{cut-across}{The original diagonal is \(uv\). The two sides
+of the cut along \(ab\) need no vertex at the crossing \(x\).}
+
+\subsection{Eliminating the extra marks}\label{sec:extra-marks}
+
+Suppose \(e>0\). If an extra mark lies on an open boundary edge, join
+it to the opposite vertex of the incident triangle. This subdivision
+reduces \(e\) by one and preserves the metric, so induction applies.
+
+We may now assume that every extra mark is interior. By
+Lemma~\ref{lem:bridge} some vacant segment \(az\) joins \(I\) to
+\(V\setminus I\), with \(a\in I\). Its open segment stays in the
+interior, since a straight segment touching an open boundary edge
+would follow that edge. Cut along \(az\) by Lemma~\ref{lem:slit}.
+Put
+\[
+               V'=\pi^{-1}(V),\qquad c'=c\circ\pi .
+\]
+The tip \(z\) is now a vertex, and both copies of \(a\) have the
+same color. The number of extra marks has decreased by one.
+
+The open slit misses \(T\), so we can copy each tree edge along its
+original path without changing the length of the path. If \(a\) is
+a leaf, its unique incident edge determines which copy of \(a\) to use.
+The new leaf set \(K'\) thus projects onto \(K\) and covers \(c'\).
+Conversely, projecting a mark network back to \(X\) cannot increase
+any edge length. Using induction on the slit disk gives
+\begin{equation}\label{eq:copy}
+ F_c\le F_{c'}\le S_{\Om'}(K')\le |T|=S_\Om(K),
+\end{equation}
+a contradiction.
+
+\subsection{Two consequences for the vertex case}\label{sec:radius}
+
+We have reduced the geometric problem to \(V=I\), with a single full
+tree whose \(q\) leaves represent the colors. The following two lemmas
+hold in any positive counterexample at this stage, assuming the
+induction hypothesis for fewer vertices.
+
+\fig[.86]{boundary-tree}{Here \(m=5\) and \(q=3\). A color minimum
+spanning tree may use \(ub,vc\) while the ordinary tree has leaves
+\(a,b,c\). The positions of \(u,v\) still affect the left side of \BBB.}
+
+\begin{lemma}[No vacant interior chord]\label{lem:empty}
+Every vacant chord is a boundary edge.
+\end{lemma}
+\begin{proof}
+Suppose \(ab\) is a vacant interior chord. The tree can meet the chord
+only at \(a,b\), and each such contact is a leaf. A path in the tree
+between points strictly on opposite sides would have to cross the
+chord at an internal point of the path. Hence the whole tree lies on
+one side, say \(L\), of Lemma~\ref{lem:cut}. Since \(K\subseteq I_L\),
+the restricted coloring \(c_L\) still contains every color. Its mark
+networks are available at the same lengths in the original disk.
+Induction on \(m\) gives
+\[
+           F_c\le F_{c_L}\le S_L(K)\le |T|=S_\Om(K),
+\]
+contradicting the choice of the tree.
+\end{proof}
+
+\fig[.78]{keep-side}{If \(ab\) were vacant, the tree would fit in one
+of the smaller disks. All colors are represented on the retained side.}
+
+\FloatBarrier
+In \sect{sec:variation} we will vary the positions of all marks.
+Fixing one leaf \(r\) at the origin bounds the positions of the other
+leaves by the tree length. What prevents an unused mark from lying
+farther away? The absence of vacant interior chords forces every
+unused mark to have interior angle at least \(\pi\), which rules out
+such a mark at the greatest distance from \(r\).
+
+\begin{lemma}[A bound for all mark positions]\label{lem:radius}
+For every leaf \(r\in K\),
+\begin{equation}\label{eq:radius}
+ \max_{i\in I}\norm{p_i-p_r}
+ =\max_{i\in K}\norm{p_i-p_r}\le |T| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Keep the leaf copies separate, working in \(\Om_T\). The original
+boundary breaks into \(q\) chains, each joining the appropriate copies
+of two consecutive leaves. Each chain is a shortest path between its
+endpoints. Indeed, by Lemmas~\ref{lem:runs} and~\ref{lem:empty}, every
+shortest path between them consists of boundary edges. At a split
+leaf one cannot continue onto the next chain. Thus the only simple
+boundary route between the chosen copies is the chain itself.
+
+An unselected vertex \(v\) is internal to one of these chains. If its
+total interior angle were less than \(\pi\), a line segment between
+nearby points on the adjacent boundary edges would shorten the chain.
+A small enough neighborhood misses the closed set \(W\), so this
+shortcut is allowed in the same face. Every unselected vertex therefore
+has interior angle at least \(\pi\).
+
+\fig[.88]{radius-bound}{An unused vertex \(v\) on a shortest boundary
+chain has angle at least \(\pi\). At a farthest vertex the tangent to
+the enclosing circle puts the full fan strictly in one half-plane.}
+
+Let \(i\) maximize \(\norm{p_i-p_r}\). The closed disk centered at \(p_r\)
+with this radius contains every developed triangle. The tangent at
+\(p_i\) puts every incident edge direction strictly in the inward open
+half-plane. Each successive pair of rays turns positively through an
+angle less than \(\pi\). Within the same open semicircle these turns
+are strictly increasing in angular order. The whole fan therefore has
+angle less than \(\pi\), even if the global development overlaps.
+It follows that \(i\in K\).
+
+The path in \(T\) from \(r\) to \(i\) has length at most \(|T|\)
+and at least \(\norm{p_i-p_r}\), proving~\eqref{eq:radius}.
+\end{proof}

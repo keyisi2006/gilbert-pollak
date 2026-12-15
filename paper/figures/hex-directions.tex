@@ -1,0 +1,49 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{203B55}
+\definecolor{teal}{HTML}{00776F}
+\definecolor{mist}{HTML}{DFEEF6}
+\definecolor{grayedge}{HTML}{8594A1}
+\definecolor{orange}{HTML}{BC520E}
+\definecolor{blue}{HTML}{3275A7}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position .58 with {\arrow{Stealth[length=4.2pt,width=4pt]}}}},
+  side/.style={draw=ink,line width=.8pt},
+  paid/.style={draw=teal,line width=1.8pt},
+  tree/.style={draw=orange,line width=1.22pt},
+  dot/.style={circle,inner sep=0pt,minimum size=5.15pt,draw=white,line width=.45pt,fill=ink},
+  every label/.style={inner sep=2pt,text=ink}]
+\begin{scope}[scale=1.33]
+ \fill[mist] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+ \foreach \i in {0,60,...,300}{\draw[grayedge,line width=.55pt] (0,0)--(\i:1);}
+ \draw[teal,line width=1.2pt] (0:1)--(60:1)--(120:1)--(180:1)--(240:1)--(300:1)--cycle;
+ \foreach \i in {0,60,...,300}{\node[dot,minimum size=4pt] at (\i:1){};}
+ \node[dot,minimum size=4pt,label=below:$0$] at(0,0){};
+ \node[above,text=ink]at(60:1){$\zeta$};
+ \node[right,text=ink]at(1,0){$1$};
+ \node[below,text=ink]at(0,-.98){$R\le 1$};
+\end{scope}
+\foreach \xx/\r/\m in {4.35/2/1,8.65/3/2}{
+ \begin{scope}[xshift=\xx cm,yshift=-1.16cm]
+ \coordinate (o) at(0,0);\coordinate(l)at(-1.38,2.39);\coordinate(h)at(1.38,2.39);
+ \fill[mist] (o)--(l)--(h)--cycle;
+ \foreach \i in {1,...,\r}{
+  \pgfmathsetmacro{\s}{\i/\r}
+  \draw[grayedge,line width=.34pt]({-1.38*\s},{2.39*\s})--({1.38*\s},{2.39*\s})
+  ({-1.38*\s},{2.39*\s})--({1.38-2.76*\s},2.39)
+  ({1.38*\s},{2.39*\s})--({-1.38+2.76*\s},2.39);
+ }
+ \draw[side] (l)--(o)--(h);\draw[teal,line width=1.12pt](l)--(h);
+ \ifnum\r=3 \draw[blue,dashed,line width=.95pt] (o)--(0,2.39); \fi
+ \foreach \i in {0,...,\r}{\node[dot,minimum size=4pt]at({-1.38+2.76*\i/\r},2.39){};}
+ \draw[orange,line width=1.45pt,-{Stealth[length=6pt]}] (o)--({-1.38+2.76*\m/\r},2.39);
+ \node[dot,minimum size=4pt]at(o){};
+ \node[above,text=teal]at(0,2.43){$X=\r$};
+ \node[below,text=ink]at(0,-.135){$r=\r$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{document}

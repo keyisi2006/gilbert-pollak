@@ -1,0 +1,87 @@
+\FloatBarrier
+\section{Convex heights and a prescribed chord}\label{app:lift}
+
+\subsection{Convex interpolation by diagonal flips}
+
+Suppose two adjacent triangles develop to a strictly convex
+quadrilateral. A \emph{flip} replaces the common diagonal by the
+other diagonal. The identity on the developed quadrilateral fixes
+its four sides pointwise and extends by the identity elsewhere to an
+isometry of the disk. This identification preserves the development
+even when other triangles overlap the quadrilateral in the plane.
+
+\fig[.74]{flip}{The vertex \(D\) is inside the circumcircle of \(ABC\).
+The interpolated squared height has a downward change of slope across
+\(AC\) along \(BD\). Flipping to \(BD\) lowers the height at \(Q\).}
+
+\begin{lemma}[Convex vertex heights]\label{lem:general-lift}
+Let \(\varphi:\R^2\to\R\) be convex. For every flat polygonal disk
+there is a finite sequence of flips after which the interpolant
+\[
+             H_\varphi(x)=\sum_{i\in I}\beta_i(x)\varphi(p_i)
+\]
+is convex along every chord parametrized by arc length.
+\end{lemma}
+
+Taking \(\varphi(Y)=\norm{Y}^2\) gives Lemma~\ref{lem:lift}.
+
+\begin{proof}
+Among triangulations obtainable by flips, choose one minimizing
+\begin{equation}\label{eq:volume}
+ 3\int_\Om H_\varphi\dd A
+   =\sum_{ijk}\operatorname{area}(ijk)
+             \bigl(\varphi(p_i)+\varphi(p_j)+\varphi(p_k)\bigr).
+\end{equation}
+The sum takes each triangle once. There are finitely many labeled
+triangulations and the positions are fixed. The integral is taken over
+the abstract disk, so overlapping triangles contribute separately.
+
+Suppose that across a common edge \(AC\) of two triangles \(ABC,CDA\)
+the slope drops along a straight transverse segment. Use capital letters
+for the developed positions as well. Extend the interpolant on \(ABC\)
+to an affine function \(L\) on the plane. The two linear pieces agree
+on \(AC\), so the drop implies \(\varphi(D)<L(D)\). The points \(B,D\)
+lie strictly on opposite sides of the line \(AC\). Let the intersection
+of \(BD\) with that line be \(Q=(1-t)B+tD\), \(0<t<1\). Then
+\[
+      \varphi(Q)\le(1-t)\varphi(B)+t\varphi(D)<L(Q).
+\]
+Outside the open segment \(AC\), the restriction of a convex function
+to its line is at least the extension of the secant through \(A,C\).
+Indeed, for a point beyond \(C\), write \(C\) as a convex combination
+of \(A\) and that point, and rearrange the convexity inequality.
+The other direction is identical. Hence \(Q\) is strictly inside \(AC\).
+The two diagonals cross in their interiors, and the quadrilateral is
+strictly convex.
+
+\fig[.69]{areas}{For the squared norm with \(A=(-1,0)\), \(B=(0,-1)\),
+\(C=(1,0)\), \(D=(0,1/2)\), flipping \(AC\) to \(BD\) lowers the
+height at \(Q\) from \(1\) to \(1/2\).}
+
+The flipped interpolant at \(Q\) is
+\((1-t)\varphi(B)+t\varphi(D)<L(Q)\). On each of the four triangles
+cut out by the diagonals, both interpolants are affine and agree on
+the outside edge. Thus the integral strictly decreases, contradicting
+\eqref{eq:volume}. A chord avoids intermediate vertices. Its successive
+affine pieces have nondecreasing slopes, and a chord running along an
+edge has affine height throughout. This proves convexity along every
+chord.
+\end{proof}
+
+\subsection{An alternative proof of the chord cut}
+
+Lemma~\ref{lem:general-lift} also gives a short construction of a
+triangulation containing one specified chord \(ab\). Use the convex height
+\[
+                \varphi(Y)=\det(p_b-p_a,Y-p_a)^2 .
+\]
+The interpolant is nonnegative and vanishes at both ends of the chord.
+Convexity forces it to vanish all along \(ab\). If the chord starts
+inside a triangle \(aij\), any point of its initial open part inside
+that triangle has all three barycentric coordinates positive. Vanishing
+of the interpolant would put \(p_a,p_i,p_j\) on the same line, contrary
+to positivity. Thus the chord starts along an edge, and straight
+continuation without intermediate vertices forces it to be that edge.
+An interior edge separates two subdisks, and the distance argument
+of \app{app:cuts} applies. This is the construction used for
+Lemma~\ref{lem:cut} in the formal proof.

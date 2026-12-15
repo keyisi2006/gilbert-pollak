@@ -1,0 +1,665 @@
+\FloatBarrier
+\section{Equality in the Steiner ratio inequalities}\label{app:equality}
+
+We return to a finite set \(P\) of \(n\ge2\) distinct regular points in
+the plane. Write \(M=M(P)\), \(S=S(P)\), and let \(D\) be the alternating
+sum \(D(P)\) of the Introduction. We first prove parts \textup{(i)}
+and \textup{(ii)} of Theorem~\ref{main:equality}. For part
+\textup{(iii)}, \sect{sec:two-rows} establishes necessity and
+\sect{sec:sharp-rows} gives the matching construction.
+
+\begin{prop}[Equilateral pairings]\label{prop:pairing}
+Equality \(S=hM\) holds if and only if some minimum spanning tree of
+\(P\) admits an equilateral pairing. In particular \(n\) must be odd.
+For odd \(n\) the same condition characterizes equality in
+\(4S^2\ge3M^2+D^2\).
+\end{prop}
+
+\fig[.79]{paired-components}{Two pairs of sides in a minimum spanning
+tree (left) and the corresponding tripods (right). Splitting the tree
+on the right at the regular point \(o\) recovers the two full components.}
+
+Since \(S=hM\) forces \(D=0\) and equality in~\eqref{eq:strong},
+we can study both equality problems together. We shall prove
+Proposition~\ref{prop:pairing} in \sect{sec:parity} by showing that every
+full component in the ordinary equality case is a tripod on an
+equilateral triangle.
+
+\subsection{Reduction to full trees}\label{sec:full-equality}
+
+Let \(L(P)\) denote the ordered list of edge lengths of a minimum
+spanning tree on \(P\). Assume \(S=F_*(L(P))\). Choose a
+shortest tree \(T\) on \(P\), which exists by projection onto the convex
+hull and the compactness argument of Lemma~\ref{lem:attain}. Contract
+zero lengths, prune auxiliary leaves and suppress auxiliary vertices
+of degree two. As in the proof of Lemma~\ref{lem:full}, the tree is
+embedded and every auxiliary vertex is a junction of degree three
+with angles of \(120^\circ\).
+
+\keypar{Splitting at regular points}
+Split \(T\) at every regular point of degree greater than one, keeping
+a copy of the point on each incident branch. This gives full trees
+\(T_1,\ldots,T_m\) with regular point sets \(P_1,\ldots,P_m\).
+We include a single edge between regular points as a full component.
+Put \(n_j=|P_j|\), \(L_j=L(P_j)\), \(M_j=M(L_j)\) and \(D_j=D(L_j)\).
+Undoing a split joins trees at a single common point. Thus
+\(\sum_j(n_j-1)=n-1\), and any choice of minimum spanning trees on the
+\(P_j\) gives a spanning tree on \(P\). Consequently
+\begin{equation}\label{eq:component-equality}
+ S=F_*(L(P))\le F_*\Bigl(\bigsqcup_j L_j\Bigr)
+ \le\sum_j F_*(L_j)\le\sum_j S(P_j)\le\sum_j |T_j|=S .
+\end{equation}
+Every component is therefore shortest and realizes equality. Also
+the joined spanning tree is minimum, since its ordered list dominates
+\(L(P)\) coordinatewise and \(F_*\) is strictly increasing in each
+entry.
+
+\begin{lemma}[Lattice reduction]\label{lem:planar-lattice}
+Suppose a full shortest tree on \(P\) realizes equality in
+\eqref{eq:strong}. Then \(P\subset b+w\Lambda\) for some \(b,w\in\C\),
+\(w\ne0\), and every edge of every minimum spanning tree on \(P\)
+has length \(d=|w|\). In particular,
+\[
+                   M=(n-1)d,\qquad D=((n-1)\bmod 2)d .
+\]
+\end{lemma}
+\begin{proof}
+The assertion is immediate for two points. Otherwise every junction
+is a strict convex combination of its neighbors, with weights
+proportional to the reciprocals of the incident lengths. This follows
+by summing the three outward unit vectors. A nonconstant linear
+functional attaining its maximum over the tree at a junction would
+have the same value at all three neighbors, which are not collinear.
+Thus the regular points span the plane and all junctions lie strictly
+inside their convex hull. Every open tree edge also lies in the interior.
+
+Take the hull as a disk with the points of \(P\) marked in distinct
+colors. Apply the subdivisions and slits of \sect{sec:extra-marks}
+until every mark is a boundary vertex. Give every copy the color of
+its original point. The open slits miss the tree, and at each leaf
+its incident edge determines which copy represents its color. Thus
+we retain an embedded full tree with the same length and with one
+leaf of each color. Write \(K\) for these representatives.
+
+On any disk \(\Omega\) obtained this way, projecting a color minimum
+spanning tree back to the plane gives a spanning tree on \(P\)
+without increasing any edge length. Hence
+\[
+  F_*(L(P))\le F_{*,c}^{\Omega}\le S_\Omega(K)\le |T|=F_*(L(P)).
+\]
+The middle inequality is Theorem~\ref{thm:alternating} followed by
+\(S_c\le S_\Omega(K)\). In particular the copied tree remains shortest.
+On the final disk take the common triangulation of \sect{sec:mesh}.
+Theorem~\ref{thm:local-rigidity} now gives an equilateral subdisk
+containing \(K\) and a color minimum spanning tree \(W_+\).
+
+\fig[.71]{grid}{An equilateral subdisk places all representatives on
+one triangular lattice. At a junction the three tree directions are
+\(120^\circ\) apart, but the lattice does not yet determine their
+orientation.}
+
+Choose a vertex image \(b\) and an oriented side vector \(w\) of this
+subdisk. Passing from triangle to triangle shows that the developed
+representatives, hence all points of \(P\), lie in \(b+w\Lambda\).
+Distinct points are at least \(d=|w|\) apart, by the integer squared
+norm on \(\Lambda\). The projection of \(W_+\) gives a spanning tree
+with all edges of length at most \(d\). It achieves the lower bound
+\((n-1)d\), so every minimizing tree must have all its edges of
+length \(d\).
+\end{proof}
+
+\keypar{Equality under composition}
+Equality in the middle of~\eqref{eq:component-equality} requires
+equality both in \(D\le\sum_j D_j\) and in the triangle inequality
+for the vectors \((\sqrt3 M_j,D_j)\). Since \(M_j>0\), we have
+\[
+                 D=\sum_j D_j,\qquad
+                 \frac{D_j}{M_j}=\frac{D}{M}\quad(1\le j\le m).
+\]
+If \(D=0\), the lemma applied to each component shows that every
+\(n_j\) is odd, hence \(n\) is odd. If \(D>0\), all the \(D_j\) are
+positive. Each list \(L_j\) then has an odd number of entries.
+At each height \(t>0\) below the shortest entry of the joined list,
+the sum of the parity contributions in~\eqref{eq:layers} is \(m\),
+whereas the joined list contributes at most one. At all other heights
+its contribution is at most the sum. Thus \(m>1\) would give
+\(D<\sum_jD_j\). We conclude that \(D>0\) forces a single full tree
+and even \(n\).
+
+\subsection{Directions of a full tree on the triangular lattice}\label{sec:lattice-directions}
+
+We now work with one full component. Use \(P,n,T,S\) for its set of
+leaves, their number, the tree and its length, respectively, and normalize the lattice in
+Lemma~\ref{lem:planar-lattice} by \(z\mapsto(z-b)/w\). Thus
+\[
+ P\subseteq\Lambda,\qquad r=n-1,\qquad \epsilon=r\bmod2,\qquad
+                         4S^2=3r^2+\epsilon .
+\]
+In \app{app:alternating} we used only the squared norm of the lattice
+vector \(Su\). To find the possible directions of the edges we now
+keep all its coordinates.
+
+For any point or vector \(z\) in the plane, write \(z=X+Y\zeta\)
+with \(X,Y\in\R\) and put \(Z=-X-Y\). Its three grid coordinates are
+\[
+                X_1(z)=X,\qquad X_2(z)=Y,\qquad X_3(z)=Z .
+\]
+Lattice points correspond to integer triples of sum zero. For each
+\(i\), the lines \(X_i(z)=m\), \(m\in\Z\), form a family of parallel
+grid lines with spacing \(h=\sqrt3/2\). Since \(2|z|^2=X^2+Y^2+Z^2\),
+permuting the coordinates or changing all three signs preserves
+length. In any such choice of coordinates \(X_i(z)\) denotes the
+\(i\)-th entry. Define the hexagonal norm by
+\[
+                 R(z)=\max\{|X|,|Y|,|Z|\}.
+\]
+Multiplication by \(\zeta\) sends the triple to \((-Y,-Z,-X)\).
+Thus \(R\) is invariant under rotations through multiples of \(60^\circ\).
+
+\fig[.84]{hex-directions}{The unit ball of \(R\) (left). The arrows show
+\(Su\) after turning the coordinate diagram so that \(X=r\) is
+horizontal. For \(r=2\) the arrow reaches the midpoint. For \(r=3\)
+it reaches one of the two lattice points nearest the midpoint.}
+
+\begin{lemma}[Length in the hexagonal norm]\label{lem:hex-length}
+If a straight-edged tree with edge vectors \(z_e\) connects \(n\)
+distinct lattice points, then
+\[
+                         \sum_e R(z_e)\ge n-1.
+\]
+The auxiliary vertices may lie anywhere in the plane.
+\end{lemma}
+\begin{proof}
+Tile the plane by unit equilateral triangles. For a lattice point \(a\)
+let \(\phi_a\) be its barycentric coordinate on each incident triangle
+and zero elsewhere. These definitions agree on common sides.
+On a segment from \(x\) to \(y\) in one triangle the three coordinate
+increments are the coordinates of \(y-x\), up to permutation and
+simultaneous change of sign. Indeed, on the triangle \(0,1,\zeta\)
+the barycentric coordinates are \(1-X-Y,X,Y\), and all other triangles
+are translates of this one or its negative. Since the increments
+sum to zero, their positive parts sum to the largest absolute increment.
+Thus
+\[
+             \sum_a\bigl(\phi_a(y)-\phi_a(x)\bigr)_+=R(y-x).
+\]
+Subdivide any straight edge at the grid lines. The resulting vectors
+are nonnegative multiples of a single vector, so their \(R\)-lengths
+add. By subadditivity of the positive part, the sum of positive increments
+between the endpoints is at most the \(R\)-length of the edge.
+
+Root the tree at one prescribed point and orient it away from the root.
+On the path to each other prescribed point \(a\), the coordinate
+\(\phi_a\) increases in total from zero to one. As in~\eqref{eq:height},
+each such path uses only its own coordinate on a shared edge. Summing
+over the \(n-1\) paths proves the bound.
+\end{proof}
+
+\begin{prop}[The possible directions]\label{prop:directions}
+Write \(r=2k+\epsilon\). For any unit direction \(u\) of a tree edge,
+up to permutation of the coordinates and simultaneous change of sign,
+\begin{equation}\label{eq:extended-direction}
+                         Su=(r,-k,-k-\epsilon).
+\end{equation}
+\end{prop}
+\begin{proof}
+All the unit edge directions have the same hexagonal norm as \(u\).
+Consequently the preceding lemma and Lemma~\ref{lem:lattice} give
+\begin{equation}\label{eq:hex-total}
+      r\le\sum_e R(z_e)=\sum_e |z_e|R(u)=S R(u)=R(Su),
+                        \qquad Su\in\Lambda .
+\end{equation}
+Write \(Su=(X,Y,Z)\) with \(X=R(Su)\), making the allowed coordinate
+changes. Then
+\[
+ 4S^2=4(X^2+XY+Y^2)=3X^2+(Y-Z)^2 .
+\]
+Since \(Y+Z=-X\), the integers \(Y-Z\) and \(X\) have the same parity.
+Thus
+\[
+  3r^2+\epsilon=4S^2\ge3X^2+(X\bmod2)\ge3r^2+\epsilon .
+\]
+The function \(X\mapsto3X^2+(X\bmod2)\) is strictly increasing on
+nonnegative integers. Hence \(X=r\) and \(|Y-Z|=\epsilon\). Together
+with \(Y+Z=-r\), this gives~\eqref{eq:extended-direction}.
+\end{proof}
+
+\subsection{A unit triangle at each junction}\label{sec:junction-triangle}
+
+Assume \(n\ge3\). We shall associate a unit lattice triangle to each
+junction \(x\), with one corner for each branch. To locate the triangle,
+we first replace each branch by a single segment of the same total
+length.
+
+Number the three edges leaving \(x\) with unit directions \(u_1,u_2,u_3\).
+The \(i\)-th \emph{branch} consists of the \(i\)-th edge and everything
+beyond it. Write \(p_i\) for its number of leaves, \(s_i\) for its
+total length and \(t_i=s_i/S\). Thus \(\sum_i p_i=n\),
+\(\sum_i t_i=1\) and \(0<t_i<1\). Put \(U_i=Su_i\) and define the
+\emph{virtual endpoint} of the branch by
+\begin{equation}\label{eq:branch-endpoint}
+                     y_i=x+s_i u_i=x+t_i U_i .
+\end{equation}
+
+\fig[.72]{virtual-tip}{The highlighted branch starts at \(x\) and
+forks at \(x'\). Rotate the terminal edges into the direction of \(xx'\) and lay them
+end to end along the dashed line to reach \(y_i\). The distance
+\(|xy_i|\) is the total length \(s_i\) of the branch.}
+
+\keypar{The virtual endpoints are lattice points}
+Apply the rotation argument of Lemma~\ref{lem:lattice} just to the
+\(i\)-th branch, using its initial direction \(u_i\). Orient the
+branch away from \(x\). At every subsequent junction the three terms
+cancel. The first edge needs no rotation, so the term at \(x\) is
+\(-x\). If \(P_i\) is the set of leaves of the branch, we obtain
+\[
+           s_i u_i=-x+\sum_{a\in P_i}R_a a,\qquad
+           y_i=\sum_{a\in P_i}R_a a\in\Lambda ,
+\]
+where \(R_a\) rotates the edge entering \(a\) into the direction \(u_i\).
+In particular, when the branch is a single edge, \(y_i\) is its leaf.
+
+Choose coordinates and number the branches so that
+\begin{equation}\label{eq:three-directions}
+ \begin{aligned}
+ U_1&=(r,-k,-k-\epsilon),\\
+ U_2&=(-k-\epsilon,r,-k),\\
+ U_3&=(-k,-k-\epsilon,r).
+ \end{aligned}
+\end{equation}
+This is possible by Proposition~\ref{prop:directions}, since a turn
+of \(120^\circ\) cyclically permutes the three coordinates.
+
+\keypar{Locating the three sides}
+Use the coordinates chosen in~\eqref{eq:three-directions}. For each
+\(i\), start with the grid line \(X_i(z)=X_i(y_i)\) through the
+virtual endpoint \(y_i\). Move the line back \(p_i\) grid spacings
+in the direction of decreasing \(X_i\), as in \figref{branch-lines}.
+The three translated lines will enclose a unit triangle containing \(x\).
+
+\fig[.90]{branch-lines}{The virtual endpoints form the dashed triangle.
+Here \(n=8\) and \((p_1,p_2,p_3)=(4,1,3)\). The blue arrow moves
+the line \(X_1=4\) through \(y_1\) back four spacings to \(X_1=0\),
+the line containing the side \(A_2A_3\) of the green triangle.}
+
+\begin{lemma}[The triangle at a junction]\label{lem:tile}
+Put \(a_i=X_i(y_i)-p_i\). The three lines \(X_i(z)=a_i\),
+\(i=1,2,3\), bound a unit lattice triangle with \(x\) in its interior.
+Label the corner opposite the \(i\)-th line by \(A_i\).
+The barycentric coordinate of \(x\) at \(A_i\) is
+\begin{equation}\label{eq:branch-weight}
+                 \beta_i=p_i-rt_i,\qquad 0<\beta_i<1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Delete the \(i\)-th branch. The remaining two branches connect
+\(n-p_i\) leaves and have total hexagonal length \(r(1-t_i)\)
+by~\eqref{eq:extended-direction}. Replace the two remaining edges at
+\(x\) by the segment joining its neighbors \(x_j\) and \(x_l\).
+This strictly decreases the hexagonal length. Indeed, \(k\ge1\)
+gives \(r>k+\epsilon\), so by~\eqref{eq:three-directions} the
+largest absolute coordinate of \(x-x_j\) occurs only at \(j\)
+and that of \(x_l-x\) only at \(l\). Hence
+\[
+       R(x_l-x_j)<R(x-x_j)+R(x_l-x).
+\]
+Applying Lemma~\ref{lem:hex-length} to the shorter tree gives
+\[
+       r-p_i=n-p_i-1<r(1-t_i),\qquad\text{hence}\qquad p_i-rt_i>0 .
+\]
+
+Since \(y_i\) is a lattice point, \(X_i(y_i)\) and \(a_i\) are
+integers. By~\eqref{eq:three-directions} the \(i\)-th coordinate of
+\(U_i\) is \(r\), so \(y_i=x+t_iU_i\) gives
+\(X_i(y_i)=X_i(x)+rt_i\). Consequently
+\[
+       X_i(x)-a_i=X_i(x)-X_i(y_i)+p_i=p_i-rt_i=:\beta_i .
+\]
+All three numbers \(\beta_i\) are positive and their sum is \(n-r=1\),
+so each is strictly less than one.
+
+Since \(\sum_i X_i(x)=0\), we obtain \(\sum_i a_i=-1\).
+Write \(a=(a_1,a_2,a_3)\) and let \(\mathbf e_i\) be the coordinate
+vectors of \(\R^3\). The two lines with indices different from \(i\)
+meet at \(A_i=a+\mathbf e_i\) in the plane of coordinate sum zero.
+The three points are lattice points and their pairwise differences
+are permutations of \((1,-1,0)\), of Euclidean length one.
+Finally \(x=\sum_i\beta_i A_i\), so \(x\) lies in the interior of the triangle.
+\end{proof}
+
+\subsection{The parity rule}\label{sec:parity}
+
+The coordinate \(X_i(y_i)\) determined the side opposite \(A_i\).
+The other two coordinates of \(y_i\) tell us whether the \(i\)-th
+branch contains an odd or an even number of leaves.
+
+\begin{lemma}[The parity rule]\label{lem:parity}
+For every cyclic permutation \((i,j,l)\) of \((1,2,3)\),
+\begin{equation}\label{eq:parity-rule}
+       \beta_j-\beta_l+\epsilon t_i=
+        \begin{cases}
+        0,&p_i\ \text{odd},\\
+        1,&p_i\ \text{even}.
+        \end{cases}
+\end{equation}
+Thus the number of branches with an even number of leaves at each
+junction is exactly \(\epsilon\).
+\end{lemma}
+\begin{proof}
+Subtracting \(a_j,a_l\) from the corresponding coordinates of \(y_i\)
+in~\eqref{eq:branch-endpoint} and~\eqref{eq:three-directions} gives
+two integers
+\[
+                  b=\beta_j-kt_i,\qquad
+                  c=\beta_l-(k+\epsilon)t_i .
+\]
+They satisfy
+\[
+         b+c=1-\beta_i-rt_i=1-p_i,\qquad
+         b-c=\beta_j-\beta_l+\epsilon t_i .
+\]
+As \(0<\beta_j,\beta_l<1\) and \(0<t_i<1\), the difference lies
+strictly between \(-1\) and \(2\). It is therefore zero or one.
+Its parity is that of \(b+c\), proving~\eqref{eq:parity-rule}.
+Summing cyclically cancels the barycentric coordinates and leaves
+\(\epsilon\sum_i t_i=\epsilon\).
+\end{proof}
+
+\keypar{A full component with an odd number of leaves}
+Here \(\epsilon=0\). At every junction all three branches have an
+odd number of leaves, and \(\beta_1=\beta_2=\beta_3=1/3\).
+If two junctions were adjacent, the branches pointing towards each
+other along their common edge would partition the leaves into two
+sets of odd size, contradicting odd \(n\). Thus the tree has just
+one junction. Each branch consists of a single edge,
+so \(p_i=1\) and~\eqref{eq:branch-weight} gives three equal lengths.
+The three rays meet at \(120^\circ\), and their endpoints form an
+equilateral triangle.
+
+\begin{proof}[Proof of Proposition~\ref{prop:pairing}]
+Return to the original point set \(P\). Suppose \(S=hM\).
+Then \(D=0\), so every full component in
+\eqref{eq:component-equality} has an odd number of leaves. By the
+preceding argument each is a tripod on an equilateral triangle.
+Choose any two sides of each triangle. These choices are minimum
+spanning trees on the components, so their union is a minimum
+spanning tree on \(P\) with the desired pairing.
+
+Conversely, replace each pair of sides of length \(d\) by the three
+segments from the corners to the centroid. These have total length
+\(\sqrt3\,d\) in place of \(2d\). All three corners remain connected
+at each replacement, so \(S\le hM\). Theorem~\ref{main:gp} gives equality.
+A pairing makes \(n-1\) even. For odd \(n\), equality in
+\eqref{eq:strong} forces \(D=0\) by \sect{sec:full-equality} and hence
+\(S=hM\). The converse follows from~\eqref{eq:strong}.
+\end{proof}
+
+\subsection{Adjacent triangles and the two-row configuration}\label{sec:two-rows}
+
+For even \(n\) the parity rule distinguishes one branch at each
+junction. We shall use it to determine which sides of the unit
+triangles can be shared. A count of the corners will then force the
+triangles to occur in pairs, each pair forming a rhombus.
+
+\begin{prop}[Two rows]\label{prop:two-rows}
+Let \(P\) consist of \(n=2k+2\) distinct regular points in the plane.
+If equality holds in~\eqref{eq:strong}, then \(P\) is similar to
+\[
+       Z_k=\bigl\{(j,0),(j+\tfrac12,h):j=0,\ldots,k\bigr\},
+                  \qquad h=\sqrt3/2 .
+\]
+We allow reflections in the similarity.
+\end{prop}
+\begin{proof}
+For \(k=0\) any two points give the assertion. Assume \(k\ge1\).
+By \sect{sec:full-equality} the shortest tree is full. Normalize the
+lattice as in \sect{sec:lattice-directions}, so that \(r=2k+1\) and
+\(\epsilon=1\).
+
+\keypar{Step 1. Order the corners at each junction}
+At a junction \(x\), use the triangle of Lemma~\ref{lem:tile}.
+Call a branch even or odd according to its number of leaves.
+By Lemma~\ref{lem:parity} exactly one branch is even. Name its
+corner \(A\), and name the next two corners \(B,C\) in the cyclic
+order of~\eqref{eq:three-directions}. We refer to the corresponding
+branches as the \(A,B,C\) branches. The \(A\) branch must lead to
+another junction, since it contains at least two leaves.
+
+The order is unambiguous. Once the first branch is specified,
+the three distinct entries of \((r,-k,-k-1)\) fix the permutation
+and the common sign of the grid coordinates. Starting with a different
+branch cyclically permutes the coordinates and the corner indices
+together.
+
+\fig[.79]{even-junction}{The unit triangle in \figref{branch-lines}
+enlarged, with \((A,B,C)=(A_1,A_2,A_3)\). For the branch corresponding
+to \(A\), the left side of~\eqref{eq:parity-rule} is \((23-6+20)/37=1\).
+A branch need not point directly at its corresponding corner.}
+
+\keypar{Step 2. Determine the common side}
+We claim that a branch consisting of a single edge ends at its
+corresponding corner. For an edge leading to another junction, the
+two triangles share the following side.
+\[
+ \begin{array}{c|ccc}
+       \text{branch at }x & A & B & C\\ \hline
+       \text{common side} & AB & AB & BC
+ \end{array}
+\]
+In particular, two of the three branches would require the same
+neighboring triangle.
+
+To prove the claim, take a cyclic ordering \((i,j,l)\) of the indices
+in~\eqref{eq:three-directions}. Write \(p=p_i\) and set \(\delta=1\)
+for \(p\) even and \(\delta=0\) for \(p\) odd.
+
+Let \(d=(d_1,d_2,d_3)\) be the barycentric coordinates of the virtual
+endpoint \(y_i\) with respect to the triangle \(A_1A_2A_3\). These
+coordinates may be negative. Since \(A_\nu=a+\mathbf e_\nu\) by
+Lemma~\ref{lem:tile} and \(\sum_\nu d_\nu=1\), we have
+\[
+       y_i=\sum_{\nu=1}^3 d_\nu A_\nu=a+d,\qquad
+       d_\nu=X_\nu(y_i)-a_\nu .
+\]
+By definition \(d_i=p\), while \(d_j,d_l\) are the integers \(b,c\)
+in the proof of Lemma~\ref{lem:parity}. Thus
+\begin{equation}\label{eq:corner-data}
+           d_i=p,\qquad d_j+d_l=1-p,\qquad d_j-d_l=\delta .
+\end{equation}
+For a single edge, \(p=1\), so \(d=\mathbf e_i\) and its leaf is
+\(y_i=A_i\).
+
+Now let the edge lead to a junction \(x'\). Denote the two virtual
+endpoints on the line \(xx'\) by \(y_i,y'_i\), one for each of the
+branches pointing towards each other. Their leaf counts add to \(n\),
+so the two branches have the same parity. Their lengths add to
+\(S+|xx'|\), since just the common edge is counted twice. Hence
+\begin{equation}\label{eq:tip-difference}
+       y_i-y'_i=(s_i+s'_i-|xx'|)u_i=Su_i=U_i .
+\end{equation}
+
+At \(x'\) give the return branch index \(i\). Its direction is
+\(-u_i\), so the other two directions, obtained by rotations through
+\(\pm120^\circ\), are \(-u_j,-u_l\). Reversing the signs of all three
+coordinates therefore restores~\eqref{eq:three-directions} with the
+same cyclic indexing. Write \(a'\) for the triple of line levels at
+\(x'\) in the reversed coordinates. In the original grid coordinates
+the new corners are \(A'_\nu=-a'-\mathbf e_\nu\).
+
+Let \(d'\) be the barycentric coordinates of \(y'_i\) with respect
+to the triangle \(A'_1A'_2A'_3\). The same calculation now gives
+\[
+       y'_i=\sum_{\nu=1}^3 d'_\nu A'_\nu=-a'-d',\qquad
+       d'_\nu=-X_\nu(y'_i)-a'_\nu .
+\]
+Thus \(d'\) satisfies~\eqref{eq:corner-data} with \(n-p\) in place
+of \(p\) and the same \(\delta\). By~\eqref{eq:tip-difference},
+\[
+    w:=-a-a'=d+d'-U_i,\qquad
+    w_i=n-r=1,\quad w_j+w_l=1,\quad w_j-w_l=2\delta-1 .
+\]
+Here the entries of \(w\) sum to two, and the \(j,l\) entries of
+\(U_i\) differ by one. It follows that \(w=\mathbf e_i+\mathbf e_m\),
+where \(m=j\) for an even branch and \(m=l\) for an odd branch.
+Consequently
+\begin{equation}\label{eq:neighbor-corners}
+                 A'_\nu=A_i+A_m-A_\nu\qquad(\nu=1,2,3).
+\end{equation}
+The two corners \(A_i,A_m\) exchange places, and the third is
+reflected across their common side. Thus an even branch uses the
+next corner in cyclic order, and an odd branch uses the preceding
+one. This gives the table.
+
+\fig[.60]{shared-side}{Along branch \(i\), the central triangle shares
+\(A_iA_j\) with its neighbor if \(p_i\) is even (left) and \(A_iA_l\)
+if \(p_i\) is odd (right).}
+
+\Needspace{9\baselineskip}
+\keypar{Step 3. Count the corners}
+A full tree with \(n\) leaves has \(n-2\) junctions. The internal
+edges form a tree on these junctions. Root this tree anywhere and
+add the corresponding triangles in parent-first order. The first
+triangle contributes three corners. Each subsequent triangle shares
+a side with its parent and adds at most one new corner. Thus the
+number of distinct corners is at most
+\[
+                       3+(n-3)=n .
+\]
+Every leaf is adjacent to a junction and is a corner by Step 2.
+The \(n\) distinct points of \(P\) exhaust the bound. Each new triangle
+must therefore add a new corner. In particular all triangles are
+distinct and their set of corners is exactly \(P\).
+
+\keypar{Step 4. The \(B\) branch ends at a leaf}
+The \(A\) branch leads to a junction whose triangle shares \(AB\).
+If the \(B\) branch also led to a junction, its triangle would be
+the same unit triangle on the other side of \(AB\). These two
+junctions would be distinct, contrary to Step 3. Thus the \(B\)
+branch is the single edge from \(x\) to \(B\).
+
+\fig[.58]{junction-neighbors}{At \(x\) in \figref{even-junction},
+the \(A\) and \(C\) branches lead across \(AB\) and \(BC\),
+respectively. The \(B\) branch ends at \(B\).}
+
+\Needspace{9\baselineskip}
+\keypar{Step 5. Pair the triangles into a straight row of rhombi}
+Only the \(A\) and \(C\) branches can lead to other junctions. The
+tree of junctions therefore has maximum degree two and is a path.
+An internal edge has the same branch label at both ends. Indeed,
+the two branches have the same parity, and \(C\) is the only possible
+odd branch on an internal edge. Each junction has exactly one
+\(A\) edge, so the path begins and ends with an \(A\) edge and
+alternates between \(A\) and \(C\) edges. Pair the triangles along
+the \(A\) edges. This gives \(k\) rhombi from the \(2k\) triangles.
+
+Start at one end of the path with the ordered triangle \((A,B,C)\).
+Since the return branch has the same label, the ordering in
+\eqref{eq:neighbor-corners} agrees with the ordering in Step 1.
+Along an \(A\) edge the new triple is \((B,A,A+B-C)\). Along a
+\(C\) edge the rule is \((A,B,C)\mapsto(B+C-A,C,B)\).
+Thus whenever the path continues to the next rhombus, the two steps
+give
+\[
+ (A,B,C)\ \xrightarrow{\ A\ }\ (B,A,A+B-C)\
+           \xrightarrow{\ C\ }\ (2A-C,A+B-C,A).
+\]
+Each corner has moved by the same vector \(v=A-C\). The first
+rhombus has corners \(C,B,C+v,B+v\), and each successive rhombus
+is the translate of the preceding one by \(v\).
+
+\fig[.92]{rhombus-row}{The six junctions for \(n=8\). Each thick
+diagonal joins the two triangles of one rhombus. The orange path
+alternates between the two types of internal edge. Two successive
+steps translate the ordered triangle by \(v=A-C\).}
+
+By Step 3 the regular points are exactly
+\[
+                     C+jv,\quad B+jv,\qquad j=0,\ldots,k .
+\]
+Since \(ABC\) is a unit equilateral triangle, \(v\) and \(B-C\)
+have length one and make an angle of \(60^\circ\). This gives
+\(Z_k\) up to similarity.
+\end{proof}
+
+\subsection{A sharp construction for the two-row configuration}\label{sec:sharp-rows}
+
+The path in \figref{rhombus-row} suggests a construction. We rotate
+the two rows and join each intermediate regular point to the path by
+a vertical segment, as in \figref{two-row-construction}. To make
+angles of \(120^\circ\) at every junction, the path should alternate
+between inclinations of \(30^\circ\) and \(-30^\circ\). The two
+endpoints will determine the rotation.
+
+\begin{prop}[Sharpness on two rows]\label{prop:sharp-rows}
+For \(k\ge0\) and \(r=2k+1\),
+\[
+      M(Z_k)=r,\qquad D(Z_k)=1,\qquad S(Z_k)=\tfrac12\sqrt{3r^2+1}.
+\]
+\end{prop}
+\begin{proof}
+Order the points from left to right as
+\((j/2,h\epsilon_j)\), where \(0\le j\le r\) and
+\(\epsilon_j=j\bmod 2\). Consecutive points are a unit apart and
+no two lattice points are closer. The path through the points in
+this order is a minimum spanning tree. Its \(r\) unit edges give
+\(M=r\) and \(D=1\), so Theorem~\ref{main:refinement} gives the
+stated lower bound on \(S\). For \(k=0\) the one edge attains it.
+Assume \(k\ge1\).
+
+\keypar{Fitting the path to the endpoints}
+For a parameter \(s>1\), rotate and scale the picture by the similarity
+\[
+   \Phi_s(x,y)=(2hsx+y,\,2hsy-x),\qquad
+   P_j=\Phi_s(j/2,h\epsilon_j).
+\]
+The scale factor is \(\sqrt{3s^2+1}\). Set \(Q_0=P_0\). From \(Q_j\)
+draw a segment at \(30^\circ\) for even \(j\) and \(-30^\circ\)
+for odd \(j\), ending at the point \(Q_{j+1}\) on the vertical
+through \(P_{j+1}\). Writing \(\eta=(-1)^j\) and matching the
+horizontal components gives
+\[
+ \begin{aligned}
+ P_{j+1}-P_j&=\Phi_s(1/2,\eta h)
+             =\bigl(h(s+\eta),(3\eta s-1)/2\bigr),\\
+ Q_{j+1}-Q_j&=(s+\eta)(h,\eta/2).
+ \end{aligned}
+\]
+Write \(Q_j-P_j=(0,a_j)\). Subtracting the vertical components gives
+\[
+      a_{j+1}-a_j=1-\eta s,\qquad a_j=j-s\epsilon_j .
+\]
+Thus \(a_r=r-s\). Taking \(s=r\) makes \(Q_r=P_r\) as required.
+Join each intermediate \(P_j\) to \(Q_j\). The offsets \(a_j\) are
+positive for even \(j\) and negative for odd \(j\) in \(0<j<r\).
+Each vertical segment thus meets both incident path edges at
+\(120^\circ\).
+
+\fig[.84]{two-row-construction}{The construction for \(k=3\) after
+applying \(\Phi_7\). The dashed path is a minimum spanning tree.
+The orange path has alternating edge lengths \(8,6\), and the green
+segments have lengths \(6,2,4,4,2,6\) from left to right.}
+
+\keypar{Counting the lengths}
+The path has \(k+1\) edges of length \(r+1\) and \(k\) of length
+\(r-1\), since \((h,\eta/2)\) is a unit vector. Pairing the vertical
+lengths, including the two zeros at the ends, gives
+\[
+       |a_{2i}|+|a_{2i+1}|=2i+2(k-i)=2k
+                     \qquad(0\le i\le k).
+\]
+The connected network in the transformed picture therefore has length
+\[
+       (k+1)(r+1)+k(r-1)+2k(k+1)=\frac{3r^2+1}{2}.
+\]
+Applying \(\Phi_r^{-1}\) divides this length by \(\sqrt{3r^2+1}\).
+The resulting network on \(Z_k\) attains the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main:equality}]
+Proposition~\ref{prop:pairing} proves parts \textup{(i)} and
+\textup{(ii)}. For \(n=2k+2\), Proposition~\ref{prop:two-rows} shows
+that equality in Theorem~\ref{main:refinement} forces \(P\) to be
+similar to \(Z_k\). Conversely, Proposition~\ref{prop:sharp-rows}
+gives equality for \(Z_k\). A similarity multiplies \(S,M,D\) by the
+same positive factor. This proves part~\textup{(iii)}.
+\end{proof}

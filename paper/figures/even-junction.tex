@@ -1,0 +1,36 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{203B55}
+\definecolor{teal}{HTML}{00776F}
+\definecolor{mist}{HTML}{DFEEF6}
+\definecolor{grayedge}{HTML}{8594A1}
+\definecolor{orange}{HTML}{BC520E}
+\definecolor{blue}{HTML}{3275A7}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position .58 with {\arrow{Stealth[length=4.2pt,width=4pt]}}}},
+  side/.style={draw=ink,line width=.8pt},
+  paid/.style={draw=teal,line width=1.8pt},
+  tree/.style={draw=orange,line width=1.22pt},
+  dot/.style={circle,inner sep=0pt,minimum size=5.15pt,draw=white,line width=.45pt,fill=ink},
+  every label/.style={inner sep=2pt,text=ink}]
+\begin{scope}[scale=3.3]
+\coordinate(A)at(1,0);\coordinate(B)at(.5,.8660254);\coordinate(C)at(0,0);
+\coordinate(x) at ({19.5/37},{23*.8660254/37});
+\fill[mist](A)--(B)--(C)--cycle;
+\draw[paid](A)--(B)--(C)--cycle;
+\draw[tree,-{Stealth[length=5pt]}](x)--++(.44,-.207846) node[right,text=ink]{$u_A$};
+\draw[tree,-{Stealth[length=5pt]},shorten >=2pt](x)--(B);
+\draw[tree,-{Stealth[length=5pt]}](x)--++(-.41,-.284055)node[left,text=ink]{$u_C$};
+\node[dot,fill=orange,label=left:$x$]at(x){};
+\foreach \p/\pl in {A/below,B/above,C/below}{\node[dot,label=\pl:$\p$]at(\p){};}
+\end{scope}
+\node[anchor=west,text=ink]at(5.15,1.40){$\begin{aligned}
+ (p_A,p_B,p_C)&=(4,1,3),\\[4pt]
+ (t_A,t_B,t_C)&=\tfrac1{37}(20,2,15),\\[4pt]
+ (\beta_A,\beta_B,\beta_C)&=\tfrac1{37}(8,23,6).
+ \end{aligned}$};
+\end{tikzpicture}
+\end{document}

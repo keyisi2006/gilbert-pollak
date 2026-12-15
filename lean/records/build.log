@@ -1,0 +1,176 @@
+✔ [5100/5190] Built Problem (5.2s)
+✔ [5102/5190] Built GP.Network (7.0s)
+✔ [5104/5190] Built GP.Minima (5.7s)
+✔ [5106/5190] Built GP.Metric (4.0s)
+✔ [5108/5190] Built GP.Colors (5.0s)
+✔ [5110/5190] Built GP.Region (5.6s)
+✔ [5112/5190] Built GP.Retiling (6.9s)
+✔ [5114/5190] Built GP.FlatFaces (4.6s)
+✔ [5116/5190] Built GP.Geodesics (5.1s)
+✔ [5118/5190] Built GP.Trees (5.1s)
+✔ [5120/5190] Built GP.Segments (5.3s)
+✔ [5122/5190] Built GP.Rooms (5.1s)
+✔ [5124/5190] Built GP.CutStep (6.9s)
+✔ [5126/5190] Built GP.Vacant (5.3s)
+✔ [5128/5190] Built GP.Crossings (5.3s)
+✔ [5130/5190] Built GP.Slit (6.8s)
+✔ [5132/5190] Built GP.Faces (4.7s)
+✔ [5134/5190] Built GP.Extremum (9.0s)
+✔ [5136/5190] Built GP.Perimeter (5.4s)
+✔ [5138/5190] Built GP.Radius (4.7s)
+✔ [5140/5190] Built GP.Equilateral (4.9s)
+✔ [5142/5190] Built GP.Rounding (4.8s)
+✔ [5144/5190] Built GP.Induction (4.9s)
+✔ [5146/5190] Built GP.Conclusion (5.4s)
+✔ [5148/5190] Built GP.Equality.Variation (5.8s)
+✔ [5150/5190] Built GP.Equality.Rigidity (5.1s)
+✔ [5152/5190] Built GP.Equality.Direct (4.0s)
+✔ [5154/5190] Built GP.Equality.Reduction (5.5s)
+✔ [5156/5190] Built GP.Equality.Branches (5.0s)
+✔ [5158/5190] Built GP.Equality.Construction (5.1s)
+✔ [5160/5190] Built GP.Additional.Quantization (5.2s)
+✔ [5162/5190] Built GP.Equality.Lattice (5.7s)
+✔ [5164/5190] Built GP.Equality.Junction (4.8s)
+✔ [5166/5190] Built GP.Equality.Tripod (5.3s)
+✔ [5168/5190] Built GP.Additional.Matching (5.3s)
+✔ [5170/5190] Built GP.Equality.Triangle (6.5s)
+✔ [5172/5190] Built GP.Additional (4.0s)
+✔ [5174/5190] Built GP.Equality.Paired (5.6s)
+✔ [5176/5190] Built GP.Equality.Rows (5.2s)
+✔ [5178/5190] Built GP.Equality.Odd (4.8s)
+✔ [5180/5190] Built GP.Equality.Even (4.9s)
+✔ [5182/5190] Built GP.Equality.Classification (4.5s)
+✔ [5184/5190] Built GP.Equality (5.0s)
+✔ [5186/5190] Built GP (4.6s)
+ℹ [5188/5190] Built Check (4.5s)
+info: Check.lean:10:0: @[reducible, expose] def Check.Point : Type :=
+EuclideanSpace ℝ (Fin 2)
+info: Check.lean:11:0: @[expose] def Check.edgeLength : {V : Type} → (V → Check.Point) → Sym2 V → ℝ :=
+fun {V} p => Sym2.lift ⟨fun i j => dist (p i) (p j), ⋯⟩
+info: Check.lean:12:0: @[expose] def Check.length : {V : Type} → [Fintype V] → (V → Check.Point) → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] p G => ∑ e ∈ G.edgeFinset, Check.edgeLength p e
+info: Check.lean:13:0: @[expose] def Check.M : Finset Check.Point → ℝ :=
+fun P => ⨅ T, Check.length Subtype.val ↑T
+info: Check.lean:14:0: @[expose] def Check.S : Finset Check.Point → ℝ :=
+fun P => ⨅ Q, Check.M ↑Q
+info: Check.lean:15:0: @[expose] def Check.side : {P : Finset Check.Point} → (G : SimpleGraph ↥P) → ↥G.edgeFinset → ℝ :=
+fun {P} G e => Check.edgeLength Subtype.val ↑e
+info: Check.lean:16:0: @[expose] def Check.alt : {n : ℕ} → (Fin n → ℝ) → ℝ :=
+fun {n} x => ∑ i, (if ↑i % 2 = 0 then 1 else -1) * x i
+info: Check.lean:17:0: @[expose] def Check.planeSteinerRatio : ℝ :=
+⨅ P, Check.S ↑P / Check.M ↑P
+info: Check.lean:18:0: @[expose] def Check.GilbertPollak : Prop :=
+(∀ (P : Finset Check.Point), 2 ≤ P.card → √3 / 2 * Check.M P ≤ Check.S P) ∧ Check.planeSteinerRatio = √3 / 2
+info: Check.lean:19:0: @[expose] def Check.Correction : Prop :=
+∀ (P : Finset Check.Point),
+  2 ≤ P.card →
+    ∀ (G : SimpleGraph ↥P),
+      G.IsTree →
+        Check.length Subtype.val G = Check.M P →
+          ∀ (n : ℕ) (f : Fin n ≃ ↥G.edgeFinset),
+            Antitone (Check.side G ∘ ⇑f) → 3 * Check.M P ^ 2 + Check.alt (Check.side G ∘ ⇑f) ^ 2 ≤ 4 * Check.S P ^ 2
+info: Check.lean:20:0: @[expose] def Check.EvenCorrection : Prop :=
+∀ (P : Finset Check.Point),
+  2 ≤ P.card →
+    Even P.card →
+      ∀ (d : ℝ), 0 ≤ d → (∀ x ∈ P, ∀ y ∈ P, x ≠ y → d ≤ dist x y) → 3 * Check.M P ^ 2 + d ^ 2 ≤ 4 * Check.S P ^ 2
+info: Check.lean:21:0: @[expose] def GP.edgePairs : {V K : Type} → (K → V) → (K → V) → (K → V) → K ⊕ K → Sym2 V :=
+fun {V K} a b c => Sum.elim (fun i => s(a i, b i)) fun i => s(a i, c i)
+info: Check.lean:22:0: @[expose] def GP.Paired : {V : Type} → (V → EuclideanSpace ℝ (Fin 2)) → SimpleGraph V → Prop :=
+fun {V} p G =>
+  ∃ n a b c,
+    Function.Injective (GP.edgePairs a b c) ∧
+      Set.range (GP.edgePairs a b c) = G.edgeSet ∧
+        ∀ (i : Fin n),
+          0 < dist (p (a i)) (p (b i)) ∧
+            dist (p (a i)) (p (b i)) = dist (p (a i)) (p (c i)) ∧ dist (p (a i)) (p (b i)) = dist (p (b i)) (p (c i))
+info: Check.lean:23:0: @[expose] def GP.HasPairedMST : Finset (EuclideanSpace ℝ (Fin 2)) → Prop :=
+fun P => ∃ G, G.IsTree ∧ Check.length Subtype.val G = Check.M P ∧ GP.Paired Subtype.val G
+info: Check.lean:24:0: @[expose] def GP.h : ℝ :=
+√3 / 2
+info: Check.lean:25:0: @[expose] def GP.Chroma.Enclose.point : ℝ → ℝ → Check.Point :=
+fun x y => WithLp.toLp 2 fun i => if i = 0 then x else y
+info: Check.lean:26:0: @[expose] def GP.Chroma.Equality.Strip.sites : (k : ℕ) → GP.Chroma.Equality.Strip.Site k → Check.Point :=
+fun k => Sum.elim (fun i => GP.Chroma.Enclose.point (↑↑i) 0) fun i => GP.Chroma.Enclose.point (↑↑i + 1 / 2) GP.h
+info: Check.lean:27:0: @[expose] def GP.Chroma.Equality.Zigzag : {J : Type} → (J → Check.Point) → Prop :=
+fun {J} P =>
+  ∃ k d f,
+    0 < d ∧
+      (∀ (x y : Check.Point), ‖f x - f y‖ = d * ‖x - y‖) ∧
+        Set.range P = Set.range (f ∘ GP.Chroma.Equality.Strip.sites k)
+info: Check.lean:28:0: @[expose] def Check.EqualityCases : Prop :=
+∀ (P : Finset Check.Point),
+  2 ≤ P.card →
+    (Check.S P = √3 / 2 * Check.M P ↔ GP.HasPairedMST P) ∧
+      (Check.S P = √3 / 2 * Check.M P → Odd P.card) ∧
+        ∀ (G : SimpleGraph ↥P),
+          G.IsTree →
+            Check.length Subtype.val G = Check.M P →
+              ∀ (n : ℕ) (f : Fin n ≃ ↥G.edgeFinset),
+                Antitone (Check.side G ∘ ⇑f) →
+                  (4 * Check.S P ^ 2 = 3 * Check.M P ^ 2 + Check.alt (Check.side G ∘ ⇑f) ^ 2 ↔
+                    if Even P.card then GP.Chroma.Equality.Zigzag Subtype.val else GP.HasPairedMST P)
+info: Check.lean:30:0: Check.theoremA : Check.GilbertPollak
+info: Check.lean:31:0: Check.theoremB : Check.Correction
+info: Check.lean:32:0: Check.theoremC : Check.EqualityCases
+info: Check.lean:33:0: Check.direct_quadratic : Check.Correction
+info: Check.lean:34:0: Check.positive_quadratic : Check.Correction
+info: Check.lean:35:0: Check.gilbert_pollak : Check.planeSteinerRatio = √3 / 2
+info: Check.lean:36:0: Check.even_gap : Check.EvenCorrection
+info: Check.lean:37:0: Check.ordinary_equality_iff_paired {P : Finset Check.Point} (many : 2 ≤ P.card) :
+  Check.S P = √3 / 2 * Check.M P ↔ GP.HasPairedMST P
+info: Check.lean:38:0: Check.quadratic_equality_iff_shape {P : Finset Check.Point} {G : SimpleGraph ↥P} {k : ℕ} {f : Fin k ≃ ↥G.edgeFinset}
+  (many : 2 ≤ P.card) (tree : G.IsTree) (minimizes : Check.length Subtype.val G = Check.M P)
+  (order : Antitone (Check.side G ∘ ⇑f)) :
+  4 * Check.S P ^ 2 = 3 * Check.M P ^ 2 + Check.alt (Check.side G ∘ ⇑f) ^ 2 ↔
+    if Even P.card then GP.Chroma.Equality.Zigzag Subtype.val else GP.HasPairedMST P
+info: Check.lean:39:0: GP.Chroma.marked_quadratic {I V C : Type} [Fintype I] [Fintype V] [Fintype C] {D : GP.Poly I} {p : I → GP.Plane}
+  {f : V → D.X} {c : V → C} (g : D.ColoredRegion p f c) (W : GP.Chroma.TreeList c)
+  (w : GP.Chroma.IsMST c (GP.Chroma.marked D p f).dist W) {n : ℕ} (e : Fin n ≃ GP.Chroma.indices C)
+  (sort : Antitone ((↑W).wt (GP.Chroma.marked D p f).dist ∘ ⇑e)) :
+  3 * (∑ i, (↑W).wt (GP.Chroma.marked D p f).dist i) ^ 2 + Check.alt ((↑W).wt (GP.Chroma.marked D p f).dist ∘ ⇑e) ^ 2 ≤
+    4 * GP.Chroma.steiner (GP.Chroma.marked D p f) c ^ 2
+info: Check.lean:40:0: GP.Chroma.plane_quadratic {I C : Type} [Fintype I] [Fintype C] {p : I → GP.Plane} (inj : Function.Injective p)
+  {c : I → C} (o : C) (sur : Function.Surjective c) (W : GP.Chroma.TreeList c)
+  (w : GP.Chroma.IsMST c (GP.planar p).dist W) {n : ℕ} (e : Fin n ≃ GP.Chroma.indices C)
+  (sort : Antitone ((↑W).wt (GP.planar p).dist ∘ ⇑e)) :
+  3 * (∑ i, (↑W).wt (GP.planar p).dist i) ^ 2 + Check.alt ((↑W).wt (GP.planar p).dist ∘ ⇑e) ^ 2 ≤
+    4 * GP.Chroma.steiner (GP.planar p) c ^ 2
+info: Check.lean:41:0: GP.Chroma.Equality.Ordinary.Sharp.strict_mass {I J : Type} [Fintype I] [Fintype J] {D : GP.Poly I} {p : I → GP.Plane}
+  {k : J → ↥D.V} {A : GP.Network (GP.Chroma.space D p k)} {v : A.V} {w b : ℂ} {i : A.E} {S : Finset A.E} {d : ℝ}
+  (H : GP.Chroma.Equality.Ordinary.Sharp A w b d) (nv : v ∉ Set.range A.m) (s : GP.Chroma.Equality.BranchAt A v i S) :
+  0 < GP.Chroma.Equality.mass A S ∧ GP.Chroma.Equality.mass A S < 1
+info: Check.lean:42:0: GP.Chroma.Equality.Hex.Layout.strict_bounds {I J : Type} [Fintype I] [Fintype J] {D : GP.Poly I} {p : I → GP.Plane}
+  {k : J → ↥D.V} {A : GP.Network (GP.Chroma.space D p k)} {v : A.V} {w b : ℂ} {i : A.E} {S : Finset A.E}
+  (H : GP.Chroma.Equality.Hex.Layout A w b) (nv : v ∉ Set.range A.m) (s : GP.Chroma.Equality.BranchAt A v i S) :
+  0 < GP.Chroma.Equality.mass A S ∧ GP.Chroma.Equality.mass A S < 1
+info: Check.lean:44:0: 'Check.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:45:0: 'Check.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:46:0: 'Check.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:47:0: 'GP.mstLength_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:48:0: 'GP.steinerLength_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:49:0: 'GP.Chroma.marked_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:50:0: 'GP.Chroma.plane_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:51:0: 'Check.direct_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:52:0: 'Check.even_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:53:0: 'Check.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:54:0: 'Check.gilbert_pollak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:55:0: 'Check.positive_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:56:0: 'Check.positive_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:57:0: 'GP.Chroma.Equality.LocalMax.equilateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:58:0: 'Check.odd_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:59:0: 'Check.ordinary_equality_iff_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:60:0: 'Check.odd_equality_iff_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:61:0: 'Check.positive_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:62:0: 'Check.even_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:63:0: 'Check.short_quantized_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:64:0: 'Check.even_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:65:0: 'GP.Chroma.Equality.Strip.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:66:0: 'Check.two_zigzag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:67:0: 'Check.even_zigzag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:68:0: 'Check.zigzag_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:69:0: 'Check.even_equality_iff_zigzag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:70:0: 'Check.quadratic_equality_iff_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:71:0: 'GP.Chroma.Equality.Ordinary.Sharp.strict_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:72:0: 'GP.Chroma.Equality.Hex.Layout.strict_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5190 jobs).

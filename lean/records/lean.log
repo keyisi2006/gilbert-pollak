@@ -1,0 +1,130 @@
+@[reducible, expose] def Check.Point : Type :=
+EuclideanSpace ℝ (Fin 2)
+@[expose] def Check.edgeLength : {V : Type} → (V → Check.Point) → Sym2 V → ℝ :=
+fun {V} p => Sym2.lift ⟨fun i j => dist (p i) (p j), ⋯⟩
+@[expose] def Check.length : {V : Type} → [Fintype V] → (V → Check.Point) → SimpleGraph V → ℝ :=
+fun {V} [Fintype V] p G => ∑ e ∈ G.edgeFinset, Check.edgeLength p e
+@[expose] def Check.M : Finset Check.Point → ℝ :=
+fun P => ⨅ T, Check.length Subtype.val ↑T
+@[expose] def Check.S : Finset Check.Point → ℝ :=
+fun P => ⨅ Q, Check.M ↑Q
+@[expose] def Check.side : {P : Finset Check.Point} → (G : SimpleGraph ↥P) → ↥G.edgeFinset → ℝ :=
+fun {P} G e => Check.edgeLength Subtype.val ↑e
+@[expose] def Check.alt : {n : ℕ} → (Fin n → ℝ) → ℝ :=
+fun {n} x => ∑ i, (if ↑i % 2 = 0 then 1 else -1) * x i
+@[expose] def Check.planeSteinerRatio : ℝ :=
+⨅ P, Check.S ↑P / Check.M ↑P
+@[expose] def Check.GilbertPollak : Prop :=
+(∀ (P : Finset Check.Point), 2 ≤ P.card → √3 / 2 * Check.M P ≤ Check.S P) ∧ Check.planeSteinerRatio = √3 / 2
+@[expose] def Check.Correction : Prop :=
+∀ (P : Finset Check.Point),
+  2 ≤ P.card →
+    ∀ (G : SimpleGraph ↥P),
+      G.IsTree →
+        Check.length Subtype.val G = Check.M P →
+          ∀ (n : ℕ) (f : Fin n ≃ ↥G.edgeFinset),
+            Antitone (Check.side G ∘ ⇑f) → 3 * Check.M P ^ 2 + Check.alt (Check.side G ∘ ⇑f) ^ 2 ≤ 4 * Check.S P ^ 2
+@[expose] def Check.EvenCorrection : Prop :=
+∀ (P : Finset Check.Point),
+  2 ≤ P.card →
+    Even P.card →
+      ∀ (d : ℝ), 0 ≤ d → (∀ x ∈ P, ∀ y ∈ P, x ≠ y → d ≤ dist x y) → 3 * Check.M P ^ 2 + d ^ 2 ≤ 4 * Check.S P ^ 2
+@[expose] def GP.edgePairs : {V K : Type} → (K → V) → (K → V) → (K → V) → K ⊕ K → Sym2 V :=
+fun {V K} a b c => Sum.elim (fun i => s(a i, b i)) fun i => s(a i, c i)
+@[expose] def GP.Paired : {V : Type} → (V → EuclideanSpace ℝ (Fin 2)) → SimpleGraph V → Prop :=
+fun {V} p G =>
+  ∃ n a b c,
+    Function.Injective (GP.edgePairs a b c) ∧
+      Set.range (GP.edgePairs a b c) = G.edgeSet ∧
+        ∀ (i : Fin n),
+          0 < dist (p (a i)) (p (b i)) ∧
+            dist (p (a i)) (p (b i)) = dist (p (a i)) (p (c i)) ∧ dist (p (a i)) (p (b i)) = dist (p (b i)) (p (c i))
+@[expose] def GP.HasPairedMST : Finset (EuclideanSpace ℝ (Fin 2)) → Prop :=
+fun P => ∃ G, G.IsTree ∧ Check.length Subtype.val G = Check.M P ∧ GP.Paired Subtype.val G
+@[expose] def GP.h : ℝ :=
+√3 / 2
+@[expose] def GP.Chroma.Enclose.point : ℝ → ℝ → Check.Point :=
+fun x y => WithLp.toLp 2 fun i => if i = 0 then x else y
+@[expose] def GP.Chroma.Equality.Strip.sites : (k : ℕ) → GP.Chroma.Equality.Strip.Site k → Check.Point :=
+fun k => Sum.elim (fun i => GP.Chroma.Enclose.point (↑↑i) 0) fun i => GP.Chroma.Enclose.point (↑↑i + 1 / 2) GP.h
+@[expose] def GP.Chroma.Equality.Zigzag : {J : Type} → (J → Check.Point) → Prop :=
+fun {J} P =>
+  ∃ k d f,
+    0 < d ∧
+      (∀ (x y : Check.Point), ‖f x - f y‖ = d * ‖x - y‖) ∧
+        Set.range P = Set.range (f ∘ GP.Chroma.Equality.Strip.sites k)
+@[expose] def Check.EqualityCases : Prop :=
+∀ (P : Finset Check.Point),
+  2 ≤ P.card →
+    (Check.S P = √3 / 2 * Check.M P ↔ GP.HasPairedMST P) ∧
+      (Check.S P = √3 / 2 * Check.M P → Odd P.card) ∧
+        ∀ (G : SimpleGraph ↥P),
+          G.IsTree →
+            Check.length Subtype.val G = Check.M P →
+              ∀ (n : ℕ) (f : Fin n ≃ ↥G.edgeFinset),
+                Antitone (Check.side G ∘ ⇑f) →
+                  (4 * Check.S P ^ 2 = 3 * Check.M P ^ 2 + Check.alt (Check.side G ∘ ⇑f) ^ 2 ↔
+                    if Even P.card then GP.Chroma.Equality.Zigzag Subtype.val else GP.HasPairedMST P)
+Check.theoremA : Check.GilbertPollak
+Check.theoremB : Check.Correction
+Check.theoremC : Check.EqualityCases
+Check.direct_quadratic : Check.Correction
+Check.positive_quadratic : Check.Correction
+Check.gilbert_pollak : Check.planeSteinerRatio = √3 / 2
+Check.even_gap : Check.EvenCorrection
+Check.ordinary_equality_iff_paired {P : Finset Check.Point} (many : 2 ≤ P.card) :
+  Check.S P = √3 / 2 * Check.M P ↔ GP.HasPairedMST P
+Check.quadratic_equality_iff_shape {P : Finset Check.Point} {G : SimpleGraph ↥P} {k : ℕ} {f : Fin k ≃ ↥G.edgeFinset}
+  (many : 2 ≤ P.card) (tree : G.IsTree) (minimizes : Check.length Subtype.val G = Check.M P)
+  (order : Antitone (Check.side G ∘ ⇑f)) :
+  4 * Check.S P ^ 2 = 3 * Check.M P ^ 2 + Check.alt (Check.side G ∘ ⇑f) ^ 2 ↔
+    if Even P.card then GP.Chroma.Equality.Zigzag Subtype.val else GP.HasPairedMST P
+GP.Chroma.marked_quadratic {I V C : Type} [Fintype I] [Fintype V] [Fintype C] {D : GP.Poly I} {p : I → GP.Plane}
+  {f : V → D.X} {c : V → C} (g : D.ColoredRegion p f c) (W : GP.Chroma.TreeList c)
+  (w : GP.Chroma.IsMST c (GP.Chroma.marked D p f).dist W) {n : ℕ} (e : Fin n ≃ GP.Chroma.indices C)
+  (sort : Antitone ((↑W).wt (GP.Chroma.marked D p f).dist ∘ ⇑e)) :
+  3 * (∑ i, (↑W).wt (GP.Chroma.marked D p f).dist i) ^ 2 + Check.alt ((↑W).wt (GP.Chroma.marked D p f).dist ∘ ⇑e) ^ 2 ≤
+    4 * GP.Chroma.steiner (GP.Chroma.marked D p f) c ^ 2
+GP.Chroma.plane_quadratic {I C : Type} [Fintype I] [Fintype C] {p : I → GP.Plane} (inj : Function.Injective p)
+  {c : I → C} (o : C) (sur : Function.Surjective c) (W : GP.Chroma.TreeList c)
+  (w : GP.Chroma.IsMST c (GP.planar p).dist W) {n : ℕ} (e : Fin n ≃ GP.Chroma.indices C)
+  (sort : Antitone ((↑W).wt (GP.planar p).dist ∘ ⇑e)) :
+  3 * (∑ i, (↑W).wt (GP.planar p).dist i) ^ 2 + Check.alt ((↑W).wt (GP.planar p).dist ∘ ⇑e) ^ 2 ≤
+    4 * GP.Chroma.steiner (GP.planar p) c ^ 2
+GP.Chroma.Equality.Ordinary.Sharp.strict_mass {I J : Type} [Fintype I] [Fintype J] {D : GP.Poly I} {p : I → GP.Plane}
+  {k : J → ↥D.V} {A : GP.Network (GP.Chroma.space D p k)} {v : A.V} {w b : ℂ} {i : A.E} {S : Finset A.E} {d : ℝ}
+  (H : GP.Chroma.Equality.Ordinary.Sharp A w b d) (nv : v ∉ Set.range A.m) (s : GP.Chroma.Equality.BranchAt A v i S) :
+  0 < GP.Chroma.Equality.mass A S ∧ GP.Chroma.Equality.mass A S < 1
+GP.Chroma.Equality.Hex.Layout.strict_bounds {I J : Type} [Fintype I] [Fintype J] {D : GP.Poly I} {p : I → GP.Plane}
+  {k : J → ↥D.V} {A : GP.Network (GP.Chroma.space D p k)} {v : A.V} {w b : ℂ} {i : A.E} {S : Finset A.E}
+  (H : GP.Chroma.Equality.Hex.Layout A w b) (nv : v ∉ Set.range A.m) (s : GP.Chroma.Equality.BranchAt A v i S) :
+  0 < GP.Chroma.Equality.mass A S ∧ GP.Chroma.Equality.mass A S < 1
+'Check.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.mstLength_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.steinerLength_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.Chroma.marked_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.Chroma.plane_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.direct_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.even_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.gilbert_pollak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.positive_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.positive_ratio_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.Chroma.Equality.LocalMax.equilateral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.odd_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.ordinary_equality_iff_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.odd_equality_iff_paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.positive_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.even_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.short_quantized_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.even_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.Chroma.Equality.Strip.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.two_zigzag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.even_zigzag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.zigzag_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.even_equality_iff_zigzag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.quadratic_equality_iff_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.Chroma.Equality.Ordinary.Sharp.strict_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GP.Chroma.Equality.Hex.Layout.strict_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,38 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{203B55}
+\definecolor{teal}{HTML}{00776F}
+\definecolor{mist}{HTML}{DFEEF6}
+\definecolor{grayedge}{HTML}{8594A1}
+\definecolor{orange}{HTML}{BC520E}
+\definecolor{blue}{HTML}{3275A7}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+  flow/.style={postaction={decorate},decoration={markings,mark=at position .58 with {\arrow{Stealth[length=4.2pt,width=4pt]}}}},
+  side/.style={draw=ink,line width=.8pt},
+  paid/.style={draw=teal,line width=1.8pt},
+  tree/.style={draw=orange,line width=1.22pt},
+  dot/.style={circle,inner sep=0pt,minimum size=5.15pt,draw=white,line width=.45pt,fill=ink},
+  every label/.style={inner sep=2pt,text=ink}]
+\begin{scope}[scale=4.05]
+\coordinate(I)at(0,.8660254);
+\coordinate(J)at(-.5,0);\coordinate(L)at(.5,0);
+\coordinate(P)at(-1,.8660254);\coordinate(Q)at(1,.8660254);
+\fill[mist] (I)--(J)--(L)--cycle;
+\fill[teal!7](I)--(P)--(J)--cycle;
+\fill[blue!6](I)--(Q)--(L)--cycle;
+\draw[side] (P)--(I)--(Q)--(L)--(J)--cycle;
+\draw[paid](I)--(J);
+\draw[blue,line width=1.8pt](I)--(L);
+\node[text=teal] at (-.5,.593) {\(p_i\) even};
+\node[text=blue] at (.5,.593) {\(p_i\) odd};
+\node[dot,label=above:$A_i$] at(I){};
+\node[dot,label=below:$A_j$] at(J){};
+\node[dot,label=below:$A_l$] at(L){};
+\node[dot,label=above:$A_i+A_j-A_l$] at(P){};
+\node[dot,label=above:$A_i+A_l-A_j$] at(Q){};
+\end{scope}
+\end{tikzpicture}
+\end{document}

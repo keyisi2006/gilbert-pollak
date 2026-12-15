@@ -1,0 +1,43 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{newpxtext,newpxmath}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{203B55}
+\definecolor{teal}{HTML}{00776F}
+\definecolor{mist}{HTML}{DFEEF6}
+\definecolor{grayedge}{HTML}{8594A1}
+\definecolor{orange}{HTML}{BC520E}
+\definecolor{blue}{HTML}{3275A7}
+\begin{document}
+\begin{tikzpicture}[line cap=round,line join=round,
+  side/.style={draw=ink,line width=.8pt},
+  paid/.style={draw=teal,line width=1.8pt},
+  tree/.style={draw=orange,line width=1.22pt},
+  dot/.style={circle,inner sep=0pt,minimum size=5.15pt,draw=white,line width=.45pt,fill=ink},
+  every label/.style={inner sep=2pt,text=ink}]
+\foreach \panel in {0,1}{
+\begin{scope}[xshift=\panel*6.1cm]
+\coordinate (i) at (-1.42,0);
+\coordinate (j) at (1.42,0);
+\coordinate (z) at (.38,1.23);
+\coordinate (a) at (-2.2,-.65);
+\coordinate (b) at (-1,-1.18);
+\coordinate (c) at (.90,-1.18);
+\coordinate (d) at (2.2,-.65);
+\fill[mist] (a)--(i)--(j)--(d)--(c)--(b)--cycle;
+\draw[side] (a)--(i)--(j)--(d)--(c)--(b)--cycle;
+\draw[grayedge,line width=.65pt] (b)--(i)--(c)--(j);
+\draw[paid] (b)--(c);
+\ifnum\panel=0
+  \draw[paid] (i)--(z);
+  \draw[tree,densely dashed] (z)--(j) node[midway,above right,inner sep=1pt] {$+1$};
+\else
+  \fill[teal!8] (i)--(z)--(j)--cycle;
+  \draw[paid] (b)--(i)--(c)--(j) (i)--(z)--(j)--cycle;
+\fi
+\foreach \p in {a,b,c,d}{\node[dot] at (\p){};}
+\node[dot,label=above left:$i$] at (i){};
+\node[dot,label=above right:$j$] at (j){};
+\node[dot,label=above:$z$] at (z){};
+\end{scope}}
+\end{tikzpicture}
+\end{document}

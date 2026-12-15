@@ -1,0 +1,108 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[margin=28.5mm,top=28mm,bottom=28mm,headheight=23pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath}
+\usepackage[final]{microtype}
+\usepackage{graphicx,xcolor,caption}
+\usepackage{enumitem,placeins,needspace,booktabs}
+\usepackage{fancyhdr,titlesec}
+\definecolor{petrol}{HTML}{155F59}
+\definecolor{slate}{HTML}{29404A}
+\definecolor{faint}{HTML}{ACBCBC}
+\usepackage[pdfencoding=auto,psdextra,colorlinks=true,linkcolor=petrol,citecolor=petrol,urlcolor=petrol,
+ pdftitle={An alternating-sum refinement of the Gilbert–Pollak inequality and its equality cases},
+ pdfauthor={Yisi Ke},
+ pdfsubject={A colored inequality on flat polygonal disks and an alternating-sum refinement},
+ pdfdisplaydoctitle=true,bookmarksnumbered=true]{hyperref}
+\usepackage{bookmark}
+\graphicspath{{figures/}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\footnotesize\color{slate}\textsc{The Gilbert--Pollak inequality}}
+\fancyhead[R]{\footnotesize\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{faint}\leaders\hrule height .35pt\hfill}}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\large\bfseries\color{slate}}{\thesection.}{.55em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{.55em}{}
+\titlespacing*{\section}{0pt}{17pt plus 3pt minus 3pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt minus 2pt}{5pt}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{0pt plus .45pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\jot}{4pt}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=2pt,topsep=4pt,label=(\roman*)}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=5pt}
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\raggedbottom
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.80}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.72}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\setlength{\textfloatsep}{13pt plus 4pt minus 3pt}
+\captionsetup{font=small,labelfont={bf,color=petrol},labelsep=period,
+  justification=justified,skip=4pt,width=.96\linewidth}
+\newcommand{\fig}[3][.83]{%
+ \begin{figure}[htbp]\centering
+ \includegraphics[width=#1\linewidth]{#2.pdf}
+ \caption{#3}\label{fig:#2}\end{figure}}
+\newcommand{\figref}[1]{Figure~\ref{fig:#1}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\hgt}{\tfrac{\sqrt{3}}{2}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Om}{\Omega}
+\newcommand{\K}{\mathcal K}
+\newcommand{\E}{\mathcal E}
+\newcommand{\PV}{\mathcal P_V}
+\newcommand{\T}{\mathcal T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\clseg}[2]{[#1,#2]_\rho}
+\newcommand{\opseg}[2]{(#1,#2)_\rho}
+\newcommand{\alt}{\operatorname{alt}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\keypar}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\app}[1]{Appendix~\ref{#1}}
+\newcommand{\AAA}{\textup{(A)}}
+\newcommand{\BBB}{\textup{(B)}}
+\begin{document}
+\input{opening}
+\input{disks}
+\input{colors}
+\input{trees}
+\input{variation}
+\input{height}
+\FloatBarrier
+\appendix
+\input{metric}
+\input{cuts}
+\input{degeneracies}
+\input{lift}
+\input{alternating}
+\input{rigidity}
+\input{equality}
+\input{references}
+\end{document}
